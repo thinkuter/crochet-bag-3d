@@ -28,6 +28,17 @@ function parseFiles(text) {
   const out = {};
   const re = /FILE:\s*`?([^\s`]+)`?\s*\n+```[^\n]*\n([\s\S]*?)```/g;
   let mm; while ((mm = re.exec(text))) out[mm[1].replace(/^\.\//, '')] = mm[2];
+  if (Object.keys(out).length < task.files.length) {
+    // fallback: unfenced "FILE: path" sections (some models skip the fences)
+    const parts = text.split(/^\s*\**FILE:\s*`?([^\s`*]+)`?\**\s*$/m);
+    for (let i = 1; i + 1 < parts.length; i += 2) {
+      const k = parts[i].replace(/^\.\//, '');
+      if (k in out) continue;
+      let body = parts[i + 1].replace(/^\s*\n/, '');
+      const f = body.match(/^```[^\n]*\n([\s\S]*?)```/); if (f) body = f[1];
+      if (body.trim()) out[k] = body.replace(/\s+$/, '') + '\n';
+    }
+  }
   if (!Object.keys(out).length && task.files.length === 1) {
     const b = text.match(/```[^\n]*\n([\s\S]*?)```/); if (b) out[task.files[0]] = b[1];
   }
