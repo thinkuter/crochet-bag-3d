@@ -1,0 +1,7 @@
+utc	run	wave	part	model	pass	rounds	http429	httpErr	seconds	chosen	error
+2026-12-19T14:40	50498172217	w2	blender-bake	glm-flash	false	4	1	1	820	false	check not passed
+2026-12-19T14:40	50498172217	w2	blender-bake	kilo-nemotron	false	4	0	0	761	false	check not passed
+2026-12-19T14:40	50498172217	w2	blender-bake	nemotron-ultra	false	3	0	3	1150	false	deadline
+2026-12-19T14:40	50498172217	w2	body	cf-llama	false	1	4	0	121	false	HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please
+2026-12-19T14:40	50498172217	w2	body	kilo-nemotron	true	1	0	0	193	true	
+2026-12-19T14:40	50498172217	w2	body	nemotron-ultra	true	1	0	0	269	false	
