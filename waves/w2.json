@@ -1,0 +1,4 @@
+[
+ { "part": "body", "models": "nemotron-ultra,kilo-nemotron,cf-llama", "needs": "chrome" },
+ { "part": "blender-bake", "models": "nemotron-ultra,kilo-nemotron,glm-flash", "needs": "blender" }
+]
