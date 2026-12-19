@@ -1,0 +1,37 @@
+[
+ {
+  "part": "y-t010",
+  "models": "kilo-nemotron-super,gemini-flash",
+  "needs": "bvh"
+ },
+ {
+  "part": "y-t011",
+  "models": "kilo-nemotron-super,gemini-flash",
+  "needs": "pyknotid"
+ },
+ {
+  "part": "y-t012",
+  "models": "kilo-nemotron-super,gemini-flash",
+  "needs": ""
+ },
+ {
+  "part": "y-t020",
+  "models": "kilo-nemotron-super,gemini-flash",
+  "needs": ""
+ },
+ {
+  "part": "y-t021",
+  "models": "kilo-nemotron-super,gemini-flash",
+  "needs": ""
+ },
+ {
+  "part": "y-t040",
+  "models": "kilo-nemotron-super,gemini-flash",
+  "needs": "crochetparade"
+ },
+ {
+  "part": "y-t024",
+  "models": "kilo-nemotron-super,gemini-flash",
+  "needs": "knots"
+ }
+]

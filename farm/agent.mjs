@@ -19,7 +19,7 @@ const log = (s) => { process.stdout.write(`[${part}/${modelName}] ${s}\n`); };
 const brief = (task.brief || ['spec/constitution.md', 'spec/spec.md', 'spec/contract.md', 'spec/decisions.md'])
   .filter(existsSync).map(f => `<<< ${f} >>>\n` + readFileSync(f, 'utf8')).join('\n\n');
 const partPrompt = readFileSync(`parts/${part}/prompt.md`, 'utf8');
-const format = `\n\n# OUTPUT FORMAT\nReturn ONLY these files, each as a line "FILE: <path>" followed by one fenced code block holding the complete file:\n${task.files.map(f => '- ' + f).join('\n')}\nNo other text. Do not use external CDNs or network fetches (except lighting.js hdrUrl${task.network ? ' and the downloads this part names' : ''}). Code must be complete, no placeholders.`;
+const format = `\n\n# OUTPUT FORMAT\nReturn ONLY these files, each as a line "FILE: <path>" followed by one fenced code block holding the complete file:\n${task.files.map(f => '- ' + f).join('\n')}\nNo other text. Do not use external CDNs or network fetches (except lighting.js hdrUrl${task.network ? ' and the downloads this part names' : ''}). Code must be complete, no placeholders.\nIMPORTANT: put the files in your final answer (the message content), NOT in your reasoning or thinking. Begin the answer with "FILE:". No drafts, no "..." or "rest unchanged" elisions: every file in full, every round.`;
 const messages = [
   { role: 'system', content: 'You are a senior graphics engineer. You write complete, working code that passes automated checks. Follow the contract exactly.' },
   { role: 'user', content: brief + `\n\n# YOUR PART: ${part}\n` + partPrompt + format },
@@ -48,7 +48,7 @@ async function callModel() {
   const key = m.keyEnv ? process.env[m.keyEnv] : null;
   if (m.keyEnv && !key) throw new Error('missing secret ' + m.keyEnv);
   const url = m.url.replace('${CLOUDFLARE_ACCOUNT_ID}', process.env.CLOUDFLARE_ACCOUNT_ID || '');
-  const body = { model: m.model, max_tokens: task.max_tokens || 8000, temperature: 0.2, stream: false, messages, ...(m.extra || {}) };
+  const body = { model: m.model, max_tokens: Math.max(task.max_tokens || 8000, Number(process.env.AGENT_MAX_TOKENS || 16000)), temperature: 0.2, stream: false, messages, ...(m.extra || {}) };
   for (let tries = 1; ; tries++) {
     if (Date.now() > deadline) throw new Error('deadline');
     let r, txt;
@@ -58,7 +58,7 @@ async function callModel() {
       txt = await r.text();
     } catch (e) { res.httpErr++; if (tries >= 3) throw new Error('fetch ' + e.message); await new Promise(s => setTimeout(s, 10000)); continue; }
     if (r.ok) { const j = JSON.parse(txt); const ch = j.choices?.[0] || {}; const c = ch.message?.content || '';
-      if (!c.trim()) { res.empty = (res.empty || 0) + 1; res.lastFinish = ch.finish_reason; const rc = ch.message?.reasoning_content || ch.message?.reasoning || ''; if (rc.includes('```')) return rc; }
+      if (!c.trim()) { res.empty = (res.empty || 0) + 1; res.lastFinish = ch.finish_reason; const rc = ch.message?.reasoning_content || ch.message?.reasoning || ''; lastReasoning = rc; if (/FILE:/.test(rc) && rc.includes('```')) return rc; return ''; }
       return c; }
     if (r.status === 429) res.http429++; else res.httpErr++;
     if (tries >= 4 || ![408, 429, 500, 502, 503, 504].includes(r.status)) throw new Error('HTTP ' + r.status + ': ' + txt.slice(0, 200));
@@ -70,23 +70,30 @@ cpSync(repo, work, { recursive: true, filter: (s) => !s.includes('/.git') && !s.
 if (existsSync(join(repo, 'node_modules'))) symlinkSync(join(repo, 'node_modules'), join(work, 'node_modules'));
 const safeEnv = {}; for (const k of ['PATH', 'HOME', 'CHROME', 'BLENDER', 'VENDOR', 'SOLVE_TIMEOUT_MS', 'LANG', 'TMPDIR']) if (process.env[k]) safeEnv[k] = process.env[k];
 const rounds = task.rounds || 4;
+let lastReasoning = '';
 try {
   if (!m) throw new Error('unknown model ' + modelName);
   for (let i = 1; i <= rounds && Date.now() < deadline; i++) {
     res.rounds = i;
+    lastReasoning = '';
     const content = await callModel();
     writeFileSync(join(outDir, `raw-${i}.txt`), content);
-    messages.push({ role: 'assistant', content });
+    if (lastReasoning) writeFileSync(join(outDir, `reasoning-${i}.txt`), lastReasoning);
+    messages.push({ role: 'assistant', content: content || '(empty answer)' });
     const files = parseFiles(content);
     const missing = task.files.filter(f => !(f in files));
     let feedback;
-    if (missing.length) feedback = `Missing files: ${missing.join(', ')}. Use the exact OUTPUT FORMAT.`;
+    if (!content.trim()) feedback = `Your answer content was EMPTY (finish_reason ${res.lastFinish}); the files were only in your reasoning, which is discarded. Think briefly, then write ALL files in the answer content in the OUTPUT FORMAT, starting with "FILE:".`;
+    else if (missing.length) feedback = `Missing files: ${missing.join(', ')}. Use the exact OUTPUT FORMAT: a line "FILE: <path>" then one fenced code block, for every file.`;
+    if (feedback) writeFileSync(join(outDir, `check-${i}.log`), 'CHECK NOT RUN: ' + feedback + '\n');
     else {
       for (const f of task.files) { mkdirSync(dirname(join(work, f)), { recursive: true }); writeFileSync(join(work, f), files[f]); }
       mkdirSync(join(outDir, 'gen'), { recursive: true });
       const c = spawnSync('sh', [`parts/${part}/check.sh`, work, join(outDir, 'gen')], { cwd: work, env: safeEnv, encoding: 'utf8', timeout: Math.max(60000, deadline - Date.now()), maxBuffer: 1 << 24 });
-      const outTxt = ((c.stdout || '') + '\n' + (c.stderr || '')).slice(-6000);
-      writeFileSync(join(outDir, `check-${i}.log`), outTxt);
+      const full = (c.stdout || '') + '\n' + (c.stderr || '');
+      writeFileSync(join(outDir, `check-${i}.log`), full.slice(-200000));
+      // feedback: drop solver progress spam so the real error is what the model sees
+      const outTxt = full.split('\n').filter(l => !/Iteration = \d+ Error =|^\[console\] \[CDP\]/.test(l)).join('\n').slice(-6000);
       log(`round ${i} check exit ${c.status}`);
       if (c.status === 0) { res.pass = true; break; }
       feedback = `The automated check FAILED (exit ${c.status}). Output (last part):\n${outTxt.slice(-3500)}\nFix the cause and return ALL files again in the OUTPUT FORMAT.`;
