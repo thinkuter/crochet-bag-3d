@@ -1,0 +1,80 @@
+{
+  "stops": [
+    { "t": 0, "id": "cord", "label": "Straight cord" },
+    { "t": 1, "id": "knot", "label": "Knot" },
+    { "t": 2, "id": "pattern", "label": "Stitch pattern" },
+    { "t": 3, "id": "product", "label": "Product" }
+  ],
+  "knots": [
+    {
+      "id": "overhand",
+      "label": "Overhand knot",
+      "credit": "Knots Made Easy engine (MIT)",
+      "text": "Make a loop with the cord end lying over the standing part, pass the end under and through the loop from behind, then pull the end and the standing part apart to snug the knot."
+    },
+    {
+      "id": "slip",
+      "label": "Slip knot",
+      "credit": "Knots Made Easy engine (MIT)",
+      "text": "Lay the cord, cross the end over the standing part to form a loop, reach through the loop, catch the standing part and pull it through, then tighten the loop around the pulled-up bight so it slides when you tug the end."
+    },
+    {
+      "id": "figure-eight",
+      "label": "Figure-eight knot",
+      "credit": "Knots Made Easy engine (MIT)",
+      "text": "Form a loop in the end of the cord, wrap the end around the standing part, then pass the end down through the original loop so the cord traces the shape of an eight before you dress and tighten it."
+    },
+    {
+      "id": "square",
+      "label": "Square knot",
+      "credit": "Knots Made Easy engine (MIT)",
+      "text": "Hold one cord end in each hand, tie a right end over left and through, then tie left over right and through, and pull all four ends so the two half-knots stack flat against each other."
+    }
+  ],
+  "patterns": [
+    {
+      "id": "chain",
+      "label": "Foundation chain",
+      "credit": "CrochetPARADE (GPL-3.0)",
+      "text": "With the starting slip knot on the hook, yarn over and pull through the loop on the hook; repeat that single step until the chain has the number of stitches the pattern asks for."
+    },
+    {
+      "id": "sc-swatch",
+      "label": "Single crochet swatch",
+      "credit": "CrochetPARADE (GPL-3.0), own pattern",
+      "text": "Chain 21. Row 1: starting in the second chain from the hook, work 1 sc in each ch across (20 sc). Rows 2-20: ch 1, turn, work 1 sc in each st across. Fasten off."
+    },
+    {
+      "id": "v-stitch",
+      "label": "V-stitch swatch",
+      "credit": "CrochetPARADE (GPL-3.0), own pattern",
+      "text": "Chain a multiple of 3 plus 2. Row 1: work (dc, ch 1, dc) in the 5th ch from the hook, skip 2 ch, repeat (dc, ch 1, dc) in the next ch to the end. Row 2: ch 3, turn, work (dc, ch 1, dc) in each ch-1 space across, end with 1 dc in the last st. Repeat Row 2 for the swatch height, then fasten off."
+    },
+    {
+      "id": "bobble-row",
+      "label": "Bobble row swatch",
+      "credit": "CrochetPARADE (GPL-3.0), own pattern",
+      "text": "Chain 21. Row 1: sc in each ch across. Row 2: ch 1, turn, sc in the first 3 sts, then work a bobble of 5 unfinished dc closed together into the next st, sc 3, repeat the bobble and 3 sc across, end with sc in the last st. Row 3: ch 1, turn, sc in each st across. Fasten off."
+    },
+    {
+      "id": "net-mesh",
+      "label": "Net mesh",
+      "credit": "CrochetPARADE (GPL-3.0), own pattern",
+      "text": "Chain a multiple of 4 plus 1. Row 1: sc in the 2nd ch from the hook, ch 3, skip 3 ch, sc in the next ch; repeat across. Row 2: ch 4, turn, sc in the next ch-3 loop; repeat across, ending with sc in the last st. Repeat Row 2 until the net is the size you need, then fasten off."
+    }
+  ],
+  "products": [
+    {
+      "id": "net-shawl",
+      "label": "Knotted net shawl with long fringe",
+      "credit": "own pattern, knots from Knots Made Easy engine (MIT)",
+      "text": "Work the net mesh pattern into a triangle, joining the cords at the mesh nodes with the picked knot so the net holds its shape. Cut fringe cords and attach them along the bottom edge with lark's-head joins; every fringe cord must hang at least 25 cm long before any trimming, and trim all ends level at 25 cm."
+    },
+    {
+      "id": "flap-bag",
+      "label": "Flap bag",
+      "credit": "own pattern, from specs/claude-design-bag",
+      "text": "Work the body in the picked stitch pattern as a flat rectangle, then fold and seam the sides. Work the flap in the same pattern with a bobble row along its edge, attach it across the back top, add the strap rows along the sides, and finish with the clasp and chain."
+    }
+  ]
+}
