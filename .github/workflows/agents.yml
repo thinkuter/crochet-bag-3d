@@ -7,6 +7,12 @@ on:
         description: "File under waves/ without .json"
         required: true
         type: string
+      agent:
+        description: "agent = built-in loop (farm/agent.mjs); jcode = headless jcode v1.11.7, free routes only"
+        required: false
+        default: agent
+        type: choice
+        options: [agent, jcode]
 permissions:
   contents: read
 jobs:
@@ -36,6 +42,7 @@ jobs:
     env:
       PART: ${{ matrix.part }}
       MODELS: ${{ matrix.models }}
+      AGENT: ${{ inputs.agent }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -99,6 +106,16 @@ jobs:
           { echo "# JoltPhysics.js API excerpt (from $D, generated in the job)"; echo "files in vendor/jolt: $(ls vendor/jolt | tr '\n' ' ')"; node -e "console.log(JSON.stringify(require(process.env.RUNNER_TEMP+'/jolt/node_modules/jolt-physics/package.json').exports||{},null,1))";
             grep -nE "class (SoftBody|PhysicsSystem|JoltInterface|JoltSettings|Vec3|RVec3|BodyCreationSettings|BodyInterface|ObjectLayerPairFilterTable|BroadPhaseLayerInterfaceTable|ObjectVsBroadPhaseLayerFilterTable|Float3|Body |Array)|SoftBodySharedSettings|SoftBodySharedSettingsVertex|SoftBodySharedSettingsEdge|SoftBodySharedSettingsDihedralBend|SoftBodySharedSettingsRod|RodStretchShear|RodBendTwist|SoftBodyCreationSettings|SoftBodyMotionProperties|GetSoftBodyVertices|mInvMass|mPosition|mVelocity|AddConstraint|CreateConstraints|Optimize|Step\(|CreateAndAddSoftBody|CreateSoftBody|mGravityFactor|mFriction|mNumIterations|mPressure|mLinearDamping|mVertexRadius|mFacesDoubleSided|SetVertexRadius|mUpdatePosition|mCompliance|mFaces|mEdgeConstraints|mVertices|mLongRangeConstraints|CreateConstraints|LRA" "${D:-/dev/null}" | head -400 || true; } > vendor/jolt/api-excerpt.txt
           wc -c vendor/jolt/api-excerpt.txt
+      - name: jcode v1.11.7 linux-x86_64 (MIT, job only, sha256 pinned)
+        if: inputs.agent == 'jcode'
+        run: |
+          mkdir -p "$RUNNER_TEMP/jcode" && cd "$RUNNER_TEMP/jcode"
+          curl -sSfL -o jcode.tar.gz https://github.com/1jehuang/jcode/releases/download/v1.11.7/jcode-linux-x86_64.tar.gz
+          echo "b8188deb7f65b1297570bfff213e8e891538895ecf7719018e89810132c7372f  jcode.tar.gz" | sha256sum -c -
+          tar -xzf jcode.tar.gz
+          B=$(find . -maxdepth 2 -type f -name 'jcode*' ! -name '*.tar.gz' | head -1); chmod +x "$B"
+          echo "JCODE_BIN=$RUNNER_TEMP/jcode/${B#./}" >> "$GITHUB_ENV"
+          HOME="$RUNNER_TEMP/jcode" "$B" --no-update --version
       - name: Free agents (3 per job)
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
