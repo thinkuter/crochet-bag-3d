@@ -1,0 +1,42 @@
+# Research: yarn-level 3D crochet (what already exists)
+
+Read 2026-12-19 17:37-17:50 UTC. Licences read from GitHub's repo record (github-com provider) unless noted.
+Rule followed: search for what already solves it before any build is briefed.
+
+## Reuse (code or data we may legally use)
+
+| What | Gives us | Licence | Use |
+|---|---|---|---|
+| CT2Yarn (Luo, Umetani, PG 2026) github.com/chang9luo/ct2yarn | 18 micro-CT scans of real crochet, each recovered as ONE continuous yarn path: chain stitches (C/O/S), single-stitch patches x3, tension loose/normal/tight, letter shapes | Code MIT. Dataset CC BY 4.0 (Zenodo 10.5281/zenodo.22822228, raw 27 GB; processed 2.27 GB GitHub release; `download_data.py --sample` fetches single samples) | Truth set: fit and test our ch + sc yarn shapes against real yarn paths. Credit authors. |
+| CrochetPARADE (already on runner /root/crochet-3d) | Pattern language, stitch graph, 3D node solver, chart SVG export (`p` key) | Code GPL-3.0; manual CC BY-NC-SA | Pattern layer: text -> stitch graph -> node positions -> chart. Our repo is GPL-3.0, compatible. |
+| three.js (mrdoob/three.js) | Renderer, MeshPhysicalMaterial anisotropy + sheen, WebGPU compute cloth example | MIT | Viewer, cord shader base, cloth starting point |
+| three-simplecloth (bandinopla) | Cloth sim for three.js WebGPU | MIT | Drape candidate A |
+| jspdown/cloth | WebGPU XPBD + small-steps cloth | MIT | Drape candidate B (XPBD reference) |
+| knitout-live-visualizer (CMU textiles-lab) | Yarn-level 2D drawing of knit loops from stitch programs | MIT | Ideas + code for per-stitch yarn spline drawing |
+| stitchMeshing (Kui Wu, SIGGRAPH 2018) | Stitch-mesh generation, yarn relaxation (C++) | LGPL-3.0 | Algorithm reference; port ideas, not code into the web app |
+| CrochetCharts (Stitch Works) | Crochet chart editor, symbol sets (C++/Qt, archived) | GPL-3.0 | Chart symbol reference only |
+
+## Learn from, do not copy (no licence = all rights reserved)
+
+| What | Why it matters | Licence |
+|---|---|---|
+| Crochet Sim github.com/yunniko/crochet-simulator, live crochet.app.craftodejnice.cz | Closest to the goal: Rust/WASM core simulates actual yarn loop-through-loop, discrete elastic rod bending, IPC-style barrier contact, self-intersection checks, click-to-place stitch editor | None found (repo `license: null`) -> ideas only. Optional: ask the author for a licence. |
+| crochet-engine (now InbarDanieli/crochet-engine) | Pattern text -> stitch graph -> spring solver -> mesh; stitch-count checks; "yarn" style real loops per stitch; reward/score functions | None found -> ideas only |
+| CMU "Representing Crochet with Stitch Meshes" (Guo, Lin, Narayanan, McCann, SCF 2020) | Stitch = mesh tile carrying yarn; handles the hook-held loop | Paper only, no code found |
+| Yuksel et al. "Stitch Meshes" (SIGGRAPH 2012) | Coarse mesh faces = stitches, yarn generated per face then relaxed | Paper |
+| Kui Wu "Real-Time Knit Deformation and Rendering" + "Real-time Fiber-level Cloth Rendering" | Exactly our LOD idea: deform a coarse stitch mesh, add yarn on top in real time, fibers in shader | Papers |
+
+## Products already in market (competitors, not reusable)
+- Crochet 3D (crochet3d.com, iPhone/Android): amigurumi rounds, live 3D, stitch-count check. Surface level, not yarn level.
+- Yarnify3D (yarnify3d.com, free beta): pattern editor + live 3D + PDF.
+- Knotly (knotly.com): "lifelike" 3D crochet simulator for amigurumi.
+- Pixlaine: pixel/tapestry crochet charts + amigurumi 3D.
+Gap none of them fill (as far as their pages show): flat-fabric bags and clothes, real cord type (knitted tube), zoom to yarn level, shop/customer view. That gap is ours.
+
+## Cord read (photos IMG_1143, IMG_1144-1147, earlier IMG_1114)
+- Arfil cord = small knitted tube (circular-knit "cord"), not twisted plies. Face shows V chevrons along the cord, roughly 2 V columns per side -> likely 4 wales around. My read, to confirm with a macro photo next to a ruler.
+- Diameter about 3 mm (vs. finger width). Glossy satin multifilament (polyester or nylon), strong anisotropic highlights along filaments, very few loose fibres (a few flyaways in IMG_1146), slightly flattened where it bends tight.
+
+## Stitch in the maker's fabric (IMG_1144-1147, IMG_1114)
+- Columns of stacked V's; each V's point sits on a small hole; round knobs (stitch tops) between columns.
+- Best guess: V-stitch family ((dc, ch 1, dc) worked into the gap of the V below), possibly a textured/"wheat" variant. Confidence about 60%. A 10-second video of the maker working one row, or her name for it, settles it.

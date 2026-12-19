@@ -1,0 +1,57 @@
+# Tasks: yarn-level 3D crochet
+
+Spec Kit `tasks.md`. [P] = can run in parallel. Every task is done only when its checks pass in CI.
+Builders: free agents in GitHub Actions on thinkuter/crochet-bag-3d (public, GPL-3.0). Runner Claude plans and reviews only.
+Each task brief must carry: this folder (spec, plan, research), the check IDs it must pass, credit lines for reused code/data.
+
+## Pass checks (C-1..C-9): the gate for all free-model code
+C-1 Continuity: each strand is one connected centreline from start to fasten-off; no gap > 1% of cord diameter; strand count = cuts + colour joins + 1.
+C-2 No intersection: min distance between non-neighbouring yarn segments >= 0.95 x cord diameter (BVH check over the whole piece). Zero violations.
+C-3 Interlock: for each stitch, Gauss linking number between its loop and each parent loop the graph names = +-1; and 0 with loops it must not pass through.
+C-4 Length kept: relaxed yarn length within +-3% of rest length per stitch; total yarn length reported in metres (gives a material estimate).
+C-5 Real-sample match: ch and sc built at CT2Yarn scale vs CT2Yarn yarn paths (chain + single-stitch patches): mean Chamfer distance <= 0.5 x yarn diameter after alignment; tension loose/normal/tight trend matches (cell height order).
+C-6 Gauge match: 10 x 10 cm swatch of the maker's stitch matches her measured gauge (stitches and rows per 10 cm, D-2) within +-8%.
+C-7 Pattern round trip: text -> graph -> text identical; stated stitch counts verified; chart symbol count = stitch count; written text regenerates the same graph.
+C-8 Render sanity (headless): no NaN/inf vertices; no back faces visible through fabric at macro framings (ray test from 50 random macro cameras hits yarn or the inside of the piece, never empty background through a stitch that should be solid).
+C-9 Phone budget: on-screen triangles <= 400k, draw calls <= 30, textures <= 150 MB, bundle <= 15 MB (CI); fps on iPhone 17 via perf.html: swatch >= 55 fps median, bag >= 50 fps (user taps once, page reports).
+C-10 Cord texture at macro (user's ask 2026-12-19 18:31Z, "I need this by higher detailed texture", on the CMU simulation image): the interlocked loops look like that simulation, but every strand shows the Arfil cord's own surface, not a smooth tube. At the closest zoom (one cord >= 300 px wide on an iPhone screen): (a) knitted-tube V chevrons visible, wale count around = W exactly, V period within +-10% of the measured cord (D-2); (b) >= 128 texels per V loop in height/normal maps, no blur or pixel steps; (c) fine filament streaks inside each loop (2-4 texels per filament) with the highlight running along them (anisotropy direction map); (d) no seam around the tube, no visible repeat over 10 cm of cord (tile >= 8 V periods plus per-strand offset/twist jitter); (e) silhouette shows the V bumps (real displacement at T0, not only a normal map). Check: CI renders fixed macro framings and measures (a), (b), (d) from the image; the user judges (c), (e) side by side with IMG_1145/IMG_1146.
+
+## Phase 0: setup
+- [ ] T001 Copy this spec folder into repo `specs/yarn-level/`; add credits file (CT2Yarn MIT + CC BY 4.0, CrochetPARADE GPL-3.0, three.js MIT, XPBD cloth MIT).
+- [ ] T002 Get D-1 (stitch name/video) and D-2 (cord macro photo with ruler) from the user; fill `cord/arfil.json`.
+
+## Phase 1: checks first (free agents, start now) 
+- [ ] T010 [P] `yarn/checks/`: C-1, C-2, C-4, C-8 on a plain curve format (polyline + diameter). Unit tests with hand-made failing cases (two crossing tubes, a gap, stretched yarn).
+- [ ] T011 [P] `yarn/checks/`: C-3 linking-number check with tests (linked rings = 1, unlinked = 0).
+- [ ] T012 [P] CI job: download CT2Yarn processed samples for chain + single-stitch patches (`download_data.py --sample ...`), export their yarn paths to our curve format, cache them. C-5 harness.
+
+## Phase 2: cord (P1)
+- [ ] T020 [P] `yarn/cord/`: spline + rotation-minimising frames + tube mesh (T0: 32 verts around, dense enough along to displace each V bump; T1: 8-12 around), curvature flattening, per-strand random tile offset + twist jitter. Tests: no twist drift over 1 m of cord, seamless UV around (C-10 d).
+- [ ] T021 [P] Procedural knitted-tube bake (Actions): model the cord's tiny inner yarn as real 3D knit loops in a W-wale tube (W=4 until D-2), each loop made of filament bundles; bake height, normal, AO, filament-direction maps, tile = 8 V periods along x W wales around at 2048 x 512 (>= 128 texels per V loop), tileable both ways. Output KTX2 + PNG preview + one macro test render. Must pass C-10 a, b, d.
+- [ ] T022 Cord material: displacement at T0 from the height map, anisotropy from the direction map, sheen for the satin edge, colours beige/black from the photos. `pages/cord.html`: one strand at macro next to IMG_1145/IMG_1146 for SC-2 and C-10 c, e review.
+- [ ] T023 Target look page `pages/swatch-cmu-look.html`: a small sc swatch of interlocked loops framed like the CMU simulation image, every strand with the T021/T022 cord surface. Needs T031 + T034. This is the picture the user asked for on 2026-12-19 18:31Z.
+
+## Phase 3: stitch library (P2)
+- [ ] T030 Stitch cell JSON format + loader + port joining (C-1 on joined rows).
+- [ ] T031 [P] ch, sl st, sc fitted to CT2Yarn (C-3, C-5).
+- [ ] T032 [P] hdc, dc (C-3; proportions from CrochetPARADE stitch sizes).
+- [ ] T033 The maker's stitch (after D-1) + bobble/puff (C-3, C-6).
+- [ ] T034 Relaxation solver (springs + bending + barrier contact + pull-through), TS in worker; 20 x 20 swatch passes C-1..C-4.
+
+## Phase 4: pattern layer (P3)
+- [ ] T040 [P] CrochetPARADE adapter: text -> graph JSON -> node positions (C-7).
+- [ ] T041 [P] Chart SVG with standard symbols + written instructions (US; per D-3) (C-7).
+- [ ] T042 `pages/editor.html`: swatch, tap stitch -> change type/colour/insert/delete; 3D, chart, text update (SC-5).
+
+## Phase 5: bag (P4)
+- [ ] T050 Bag pattern (body, flap with bobbles, black stripe) as pattern text; full bake on runner (C-1..C-8).
+- [ ] T051 LOD: real yarn near focus, T2 maps far, dithered fade; zoom bag -> single loop with no pop (C-8, C-9).
+- [ ] T052 Reuse clasp, chain, lights from `claude-design-bag` (backup first).
+
+## Phase 6: cloth (P5)
+- [ ] T060 [P] XPBD cloth on coarse mesh (start from three.js compute cloth / jspdown), strap anchors, floor + self collision, CPU fallback.
+- [ ] T061 Shell mapping: yarn rides deformed faces; C-2 re-checked on 10 extreme drape poses (allowed penetration <= 5% of diameter in motion).
+- [ ] T062 `pages/bag.html` + `pages/perf.html`; iPhone check (C-9). Body avatar is a later spec.
+
+## What free agents can start first (no user input needed)
+T010, T011, T012, T020, T021, T040. They need nothing from D-1..D-5 and make every later task checkable.
