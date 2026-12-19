@@ -52,7 +52,7 @@ pattern text / chart edits
 - Runs offline (runner/Actions) for the library and products; runs in a Web Worker for live edits on small regions (edited row +- 2 rows).
 
 ### L5 Cloth + LOD (phone budget)
-- Coarse cloth mesh: one vertex per ~2 stitches; XPBD on WebGPU compute (three.js compute cloth / jspdown, MIT), CPU worker fallback. Anchors: strap rings. Collisions: self, floor, later body capsules.
+- Coarse cloth mesh: one vertex per ~2 stitches; Jolt soft body via JoltPhysics.js (MIT, WASM); fallback three.js compute cloth / jspdown (MIT). No hand-written solver. Anchors: strap rings. Collisions: self, floor, later body capsules.
 - Yarn rides the cloth: each stitch cell stores its yarn in local (u, v, height) of its face; the vertex shader rebuilds world positions from the deformed face each frame ("shell mapping"). No yarn re-solve while it drapes.
 - LOD: real yarn (T0/T1) only for stitches inside a radius around the camera focus, max ~3,000 stitches; the rest is the cloth mesh with baked stitch normal/height/AO/colour maps (T2). Cross-fade over 1 stitch width with dithering, no pop.
 - Budgets: <= 400k triangles on screen, <= 30 draw calls (instancing + one curve data texture), texture memory <= 150 MB.
@@ -69,7 +69,7 @@ yarn/cord/      L1 cord geometry + material
 yarn/stitches/  L2 library + fitting to CT2Yarn
 yarn/pattern/   L3 graph, chart SVG, written text (CrochetPARADE adapter)
 yarn/solver/    relaxation (TS first, Rust/WASM if needed)
-yarn/cloth/     L5 XPBD + shell mapping + LOD
+yarn/cloth/     L5 Jolt cloth + shell mapping + LOD
 yarn/checks/    C-1..C-9 checks, used by CI and by the free agents
 yarn/pages/     swatch.html, editor.html, bag.html, perf.html
 ```
