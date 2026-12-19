@@ -32,6 +32,21 @@ Bar for a swap: the result must still be the real cord simulated, real knots and
 | Fallback XPBD | THREE-XPBD (markeasting) | MIT | Fallback only. |
 | Ideas only | Ten Minute Physics demos (matthias-research/pages) | none found | Ideas only. |
 
+## Realism tools (user, 2026-12-19 19:05Z: "For realism find the best tools you can find on the subject we don't need to create a realism simulator stuff it already exist way better and cheaper")
+Rule from here: no hand-written physics solver and no custom realism shader. Free agents write glue, cord data, stitch templates and checks only. C-11 still judges the result. Licences read 19:09Z from GitHub repo records.
+
+| Need | Tool | Licence | Decision |
+|---|---|---|---|
+| Live cloth drape + cord rods in the browser | Jolt Physics (jrouwe/JoltPhysics) via JoltPhysics.js (WASM); README lists Horizon Forbidden West and Death Stranding 2; soft bodies with edge + dihedral bend constraints, long-range tethers, Cosserat rod constraints, rigid-body collision; three.js has a JoltPhysics addon | MIT / MIT | SWAP IN: T060 cloth = Jolt soft body. T024 candidate B rod = Jolt rod, raced against Knots Made Easy's rope; keep whichever passes C-11. |
+| Offline yarn relaxation for baked products | DisMech dismech-rods: discrete elastic rods, implicit contact, knot tying | GPL-3.0 | SWAP IN for T034 on Actions. No own solver. |
+| Real-time cord look | three.js MeshPhysicalMaterial anisotropy + sheen | MIT | SWAP IN for T022. No custom cord shader. |
+| Photoreal stills and ad frames | three-gpu-pathtracer (gkjohnson) | MIT | SWAP IN for stills. |
+| Fabric parameters | Homogenized Yarn-Level Cloth (data-driven knit fabric models for standard cloth solvers) | not checked | Read for stiffness values only. |
+| Interactive yarn-level fabric | SIGGRAPH 2026 "Interactive Yarn-level Knitwear with Nested Douglas-Rachford Splitting"; Stanford periodic yarn-level cloth | paper, no code found | Watch. Swap in if code appears. |
+| Yarn rendering ideas | H5uan/YarnCloth (OpenGL) | none found | Ideas only. |
+
+What is hard (for planning): one cord tying knots live = solved (rods with self-contact and friction run in real time). A whole crochet fabric simulated loop by loop live = research frontier, because thousands of loops touch each other at once. Standard method we follow: coarse cloth (Jolt) carries the drape, the real yarn loops ride on it (T061), and full loop-by-loop simulation runs only on a small zoomed patch live, or offline (DisMech) for whole products.
+
 ## Learn from, do not copy (no licence = all rights reserved)
 
 | What | Why it matters | Licence |

@@ -26,7 +26,7 @@ C-11 Feels real when touched (user's ask 2026-12-19 18:37Z, "it need to feel rea
   CI checks (a)-(e) numerically; (f) by outline overlap from photos; (g) on the iPhone perf page; the user gives the final yes by touching it.
 
 ## Phase 0: setup
-- [ ] T001 Copy this spec folder into repo `specs/yarn-level/`; add credits file (CT2Yarn MIT + CC BY 4.0, CrochetPARADE GPL-3.0, three.js MIT, XPBD cloth MIT).
+- [ ] T001 Copy this spec folder into repo `specs/yarn-level/`; add credits file (CT2Yarn MIT + CC BY 4.0, CrochetPARADE GPL-3.0, three.js MIT, Jolt Physics + JoltPhysics.js MIT, DisMech GPL-3.0, three-gpu-pathtracer MIT, Knots Made Easy MIT).
 - [ ] T002 Get D-1 (stitch name/video) and D-2 (cord macro photo with ruler) from the user; fill `cord/arfil.json`.
 
 ## Phase 1: checks first (free agents, start now) 
@@ -37,8 +37,8 @@ C-11 Feels real when touched (user's ask 2026-12-19 18:37Z, "it need to feel rea
 ## Phase 2: cord (P1)
 - [ ] T020 [P] `yarn/cord/`: spline + rotation-minimising frames + tube mesh (T0: 32 verts around, dense enough along to displace each V bump; T1: 8-12 around), curvature flattening, per-strand random tile offset + twist jitter. Tests: no twist drift over 1 m of cord, seamless UV around (C-10 d).
 - [ ] T021 [P] Procedural knitted-tube bake (Actions): model the cord's tiny inner yarn as real 3D knit loops in a W-wale tube (W=4 until D-2), each loop made of filament bundles; bake height, normal, AO, filament-direction maps, tile = 8 V periods along x W wales around at 2048 x 512 (>= 128 texels per V loop), tileable both ways. Output KTX2 + PNG preview + one macro test render. Must pass C-10 a, b, d.
-- [ ] T022 Cord material: displacement at T0 from the height map, anisotropy from the direction map, sheen for the satin edge, colours beige/black from the photos. `pages/cord.html`: one strand at macro next to IMG_1145/IMG_1146 for SC-2 and C-10 c, e review.
-- [ ] T024 Cord physics + knot playground `pages/cord-sim.html`, BUILT ON Knots Made Easy (behnamazimi/knots, MIT, credit it): keep its rope physics and knot steps, swap its rope for our Arfil cord (T020-T022), add touch-drag of the strand. Fall back to our own solver only where it fails the checks. Target: one strand as a discrete elastic rod (stretch, bend, twist) with self-contact and friction, cross-section squash under contact, parameters in `cord/arfil.json`; drag the strand, tie an overhand knot and a slip knot live on iPhone. Must pass C-1, C-2, C-4, C-10, C-11 a-e, g and hold >= 55 fps with 1 m of cord. Next after the first 6; this solver is reused by T034.
+- [ ] T022 Cord material: displacement at T0 from the height map, anisotropy from the direction map, sheen for the satin edge, colours beige/black from the photos. Use three.js MeshPhysicalMaterial anisotropy + sheen only, no custom shader; photoreal stills via three-gpu-pathtracer (MIT). `pages/cord.html`: one strand at macro next to IMG_1145/IMG_1146 for SC-2 and C-10 c, e review.
+- [ ] T024 Cord physics + knot playground `pages/cord-sim.html`, BUILT ON Knots Made Easy (behnamazimi/knots, MIT, credit it): keep its rope physics and knot steps, swap its rope for our Arfil cord (T020-T022), add touch-drag of the strand. Candidate B: Jolt soft-body rod (JoltPhysics.js, MIT); run both, keep whichever passes C-11. No hand-written solver (user 19:05Z rule); agents write glue only. Target: one strand as a discrete elastic rod (stretch, bend, twist) with self-contact and friction, cross-section squash under contact, parameters in `cord/arfil.json`; drag the strand, tie an overhand knot and a slip knot live on iPhone. Must pass C-1, C-2, C-4, C-10, C-11 a-e, g and hold >= 55 fps with 1 m of cord. Next after the first 6; this solver is reused by T034.
 - [ ] T023 Target look page `pages/swatch-cmu-look.html`: a small sc swatch of interlocked loops framed like the CMU simulation image, every strand with the T021/T022 cord surface. Needs T031 + T034. This is the picture the user asked for on 2026-12-19 18:31Z.
 
 ## Phase 3: stitch library (P2)
@@ -46,7 +46,7 @@ C-11 Feels real when touched (user's ask 2026-12-19 18:37Z, "it need to feel rea
 - [ ] T031 [P] ch, sl st, sc fitted to CT2Yarn (C-3, C-5).
 - [ ] T032 [P] hdc, dc (C-3; proportions from CrochetPARADE stitch sizes).
 - [ ] T033 The maker's stitch (after D-1) + bobble/puff (C-3, C-6).
-- [ ] T034 Relaxation solver (springs + bending + barrier contact + pull-through), TS in worker; 20 x 20 swatch passes C-1..C-4.
+- [ ] T034 Relaxation: DisMech dismech-rods (GPL-3.0) offline on Actions for products; live small patch uses the T024 winner (Jolt rod or Knots Made Easy). No hand-written solver. 20 x 20 swatch passes C-1..C-4.
 
 ## Phase 4: pattern layer (P3)
 - [ ] T040 [P] CrochetPARADE adapter: text -> graph JSON -> node positions (C-7).
@@ -59,7 +59,7 @@ C-11 Feels real when touched (user's ask 2026-12-19 18:37Z, "it need to feel rea
 - [ ] T052 Reuse clasp, chain, lights from `claude-design-bag` (backup first).
 
 ## Phase 6: cloth (P5)
-- [ ] T060 [P] XPBD cloth on coarse mesh (C-11 e-g) (start from three.js compute cloth / jspdown), strap anchors, floor + self collision, CPU fallback.
+- [ ] T060 [P] Jolt soft-body cloth (JoltPhysics.js, MIT) on coarse mesh (C-11 e-g), fallback three.js compute cloth / jspdown, strap anchors, floor + self collision, CPU fallback.
 - [ ] T061 Shell mapping: yarn rides deformed faces; fabric must pass C-11 f, g; C-2 re-checked on 10 extreme drape poses (allowed penetration <= 5% of diameter in motion).
 - [ ] T062 `pages/bag.html` + `pages/perf.html`; iPhone check (C-9). Body avatar is a later spec.
 
