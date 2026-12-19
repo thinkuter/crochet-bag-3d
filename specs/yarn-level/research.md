@@ -72,3 +72,15 @@ Gap none of them fill (as far as their pages show): flat-fabric bags and clothes
 ## Stitch in the maker's fabric (IMG_1144-1147, IMG_1114)
 - Columns of stacked V's; each V's point sits on a small hole; round knobs (stitch tops) between columns.
 - Best guess: V-stitch family ((dc, ch 1, dc) worked into the gap of the V below), possibly a textured/"wheat" variant. Confidence about 60%. A 10-second video of the maker working one row, or her name for it, settles it.
+
+## Knot and slider candidates (user 19:4xZ list). Licences read 2026-12-19 20:02Z from GitHub repo records plus a root file listing.
+
+| Repo | Gives us | Licence | Decision |
+|---|---|---|---|
+| followorbounce/knots "Knot Atlas" | three.js rope knots scrubbed step by step, over/under checker | None (no LICENSE file in root) | Ideas only: the step scrubber and the over/under check shape our slider stops and the C-12 crossing test. No code copied. |
+| puripant/knot "Knot.js" | browser rope sim: drag, tighten, contacts, min bend radius, GLB export | None (no LICENSE file in root) | Ideas only: min bend radius and tighten-on-drag become check thresholds (C-11). No code copied. |
+| AssortedFantasy/knot-check | scrubbable knot animation (two-loop shoelace) | MIT | Usable. Candidate for the slider "simple knot" stop's keyframe scrub glue, if it beats Knots Made Easy data on C-1/C-12. Credit in README if used. |
+| knitscape/knitscape (UW, also machineagency/knitscape-2024) | chart-based yarn-level spring sim in the browser | MIT | Usable for ideas and the yarn-spring relax step of the "stitch pattern" stop. Keep CrochetPARADE for crochet patterns unless KnitScape beats it on the checks (it is knitting, not crochet). |
+| AelarLiadon/CrochetSim | crochet pattern -> 3D mesh | AGPL-3.0 | Compatible with our GPL-3.0 only as a combined AGPL work (network-use source offer). Ideas only for now; no code until the owner agrees to the AGPL terms for the site. |
+
+Kept: Knots Made Easy (T024 engine), CrochetPARADE (patterns), CT2Yarn (tube look), Jolt (T060 cloth). None of the five above beats them on a check yet.
