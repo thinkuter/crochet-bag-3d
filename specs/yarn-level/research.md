@@ -33,11 +33,11 @@ Bar for a swap: the result must still be the real cord simulated, real knots and
 | Ideas only | Ten Minute Physics demos (matthias-research/pages) | none found | Ideas only. |
 
 ## Realism tools (user, 2026-12-19 19:05Z: "For realism find the best tools you can find on the subject we don't need to create a realism simulator stuff it already exist way better and cheaper")
-Rule from here: no hand-written physics solver and no custom realism shader. Free agents write glue, cord data, stitch templates and checks only. C-11 still judges the result. Licences read 19:09Z from GitHub repo records.
+Rule from here: no hand-written physics solver and no custom realism shader. User 19:13Z: "Ok then use proven best possible prebuilt tools": only tools with proof (shipped in products, or a working live demo of the exact job). Jolt rod for knots is NOT proven (self-contact of its rods unconfirmed) -> dropped from T024. Jolt README (read 19:14Z): "Used by Horizon Forbidden West and Death Stranding 2", soft body cloth. Free agents write glue, cord data, stitch templates and checks only. C-11 still judges the result. Licences read 19:09Z from GitHub repo records.
 
 | Need | Tool | Licence | Decision |
 |---|---|---|---|
-| Live cloth drape + cord rods in the browser | Jolt Physics (jrouwe/JoltPhysics) via JoltPhysics.js (WASM); README lists Horizon Forbidden West and Death Stranding 2; soft bodies with edge + dihedral bend constraints, long-range tethers, Cosserat rod constraints, rigid-body collision; three.js has a JoltPhysics addon | MIT / MIT | SWAP IN: T060 cloth = Jolt soft body. T024 candidate B rod = Jolt rod, raced against Knots Made Easy's rope; keep whichever passes C-11. |
+| Live cloth drape + cord rods in the browser | Jolt Physics (jrouwe/JoltPhysics) via JoltPhysics.js (WASM); README lists Horizon Forbidden West and Death Stranding 2; soft bodies with edge + dihedral bend constraints, long-range tethers, Cosserat rod constraints, rigid-body collision; three.js has a JoltPhysics addon | MIT / MIT | SWAP IN: T060 cloth = Jolt soft body (proven in shipped games). Not for knots (unproven). |
 | Offline yarn relaxation for baked products | DisMech dismech-rods: discrete elastic rods, implicit contact, knot tying | GPL-3.0 | SWAP IN for T034 on Actions. No own solver. |
 | Real-time cord look | three.js MeshPhysicalMaterial anisotropy + sheen | MIT | SWAP IN for T022. No custom cord shader. |
 | Photoreal stills and ad frames | three-gpu-pathtracer (gkjohnson) | MIT | SWAP IN for stills. |
