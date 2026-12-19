@@ -1,0 +1,7 @@
+[
+ {
+  "part": "y-t024j",
+  "models": "kilo-nemotron-super,nim-glm,ovh-llama",
+  "needs": "jolt"
+ }
+]

@@ -82,6 +82,18 @@ jobs:
           npx esbuild "$RUNNER_TEMP/knots-entry.ts" --bundle --format=esm --platform=neutral --outfile=vendor/knots/engine.mjs
           cp "$RUNNER_TEMP/knots/LICENSE" vendor/knots/LICENSE
           node -e "import('./vendor/knots/engine.mjs').then(m=>console.log(Object.keys(m).join(',')))"
+      - name: Jolt Physics via JoltPhysics.js (MIT, job only)
+        if: matrix.needs == 'jolt'
+        run: |
+          npm i --prefix "$RUNNER_TEMP/jolt" --no-audit --no-fund --loglevel=error jolt-physics
+          J="$RUNNER_TEMP/jolt/node_modules/jolt-physics"
+          node -e "console.log('jolt-physics', require(process.env.RUNNER_TEMP+'/jolt/node_modules/jolt-physics/package.json').version)"
+          mkdir -p vendor/jolt && cp -r "$J/dist/." vendor/jolt/ && cp "$J"/LICENSE* vendor/jolt/ 2>/dev/null || true
+          ls vendor/jolt
+          D=$(ls vendor/jolt/*.d.ts "$J"/*.d.ts "$J"/dist/*.d.ts 2>/dev/null | head -1 || true); echo "types: $D"
+          { echo "# JoltPhysics.js API excerpt (from $D, generated in the job)"; echo "files in vendor/jolt: $(ls vendor/jolt | tr '\n' ' ')"; node -e "console.log(JSON.stringify(require(process.env.RUNNER_TEMP+'/jolt/node_modules/jolt-physics/package.json').exports||{},null,1))";
+            grep -nE "class (SoftBody|PhysicsSystem|JoltInterface|JoltSettings|Vec3|RVec3|BodyCreationSettings|BodyInterface|ObjectLayerPairFilterTable|BroadPhaseLayerInterfaceTable|ObjectVsBroadPhaseLayerFilterTable|Float3|Body |Array)|SoftBodySharedSettings|SoftBodySharedSettingsVertex|SoftBodySharedSettingsEdge|SoftBodySharedSettingsDihedralBend|SoftBodySharedSettingsRod|RodStretchShear|RodBendTwist|SoftBodyCreationSettings|SoftBodyMotionProperties|GetSoftBodyVertices|mInvMass|mPosition|mVelocity|AddConstraint|CreateConstraints|Optimize|Step\(|CreateAndAddSoftBody|CreateSoftBody|mGravityFactor|mFriction|mNumIterations|mPressure|mLinearDamping|mVertexRadius|mFacesDoubleSided|SetVertexRadius|mUpdatePosition|mCompliance|mFaces|mEdgeConstraints|mVertices|mLongRangeConstraints|CreateConstraints|LRA" "${D:-/dev/null}" | head -400 || true; } > vendor/jolt/api-excerpt.txt
+          wc -c vendor/jolt/api-excerpt.txt
       - name: Free agents (3 per job)
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
