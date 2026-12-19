@@ -16,6 +16,22 @@ Rule followed: search for what already solves it before any build is briefed.
 | stitchMeshing (Kui Wu, SIGGRAPH 2018) | Stitch-mesh generation, yarn relaxation (C++) | LGPL-3.0 | Algorithm reference; port ideas, not code into the web app |
 | CrochetCharts (Stitch Works) | Crochet chart editor, symbol sets (C++/Qt, archived) | GPL-3.0 | Chart symbol reference only |
 
+## Prebuilt swaps (user, 2026-12-19 18:35-18:36Z: "Use prebuilt tools if they solve the problem" / "it has to be like this though" / "And it need to be interactive")
+Bar for a swap: the result must still be the real cord simulated, real knots and patterns made from it, live and touchable in the browser. Licences read 18:40Z from GitHub repo records.
+
+| Task | Prebuilt | Licence | Decision |
+|---|---|---|---|
+| T024 cord physics + knot playground | Knots Made Easy, github.com/behnamazimi/knots (live knots-made-easy.pages.dev): three.js + React, own rope physics (no physics library), knots tie themselves step by step: overhand, slip knot, figure-eight, bowline, clove hitch, zeppelin, square, poacher's, daisy chain; camera, pause, scrub steps | MIT | SWAP IN as the base. Replace its smooth rope with our Arfil cord (T020-T022), add direct drag of the strand. Slip knot + chain are crochet's first steps. |
+| T011 interlock check (C-3) | pyknotid (SPOCKnots): linking numbers and knot invariants of space curves | MIT | SWAP IN for C-3 in CI (Python). |
+| T010 no-intersection check (C-2) | three-mesh-bvh (gkjohnson) BVH spatial queries | MIT | SWAP IN for the BVH; segment-segment distance is a few lines on top. |
+| T034 yarn relaxation (later) | PositionBasedDynamics (Jan Bender): Cosserat elastic rods, XPBD | MIT | Use for live rod physics (port core to TS/WASM) if Knots Made Easy's solver can't hold crochet loops. |
+| T034 offline relaxation (later) | DisMech dismech-rods: discrete elastic rods + implicit contact, knot tying | GPL-3.0 (compatible with our repo) | Use offline on Actions for baking products. |
+| T021 cord texture bake | Material Maker (RodZill4) node-based procedural textures; CC0 knit fabric scans (ambientCG/Poly Haven) | MIT / CC0 | NO SWAP: none models a 3 mm knitted tube of satin filaments at the needed detail ("it has to be like this"). Our own procedural bake stays; Material Maker may be used as the bake tool. |
+| T012 truth data | CT2Yarn `download_data.py --sample` + its yarn viewer | MIT / CC BY 4.0 | Already reused. |
+| T040 pattern layer | CrochetPARADE | GPL-3.0 | Already reused. |
+| Fallback XPBD | THREE-XPBD (markeasting) | MIT | Fallback only. |
+| Ideas only | Ten Minute Physics demos (matthias-research/pages) | none found | Ideas only. |
+
 ## Learn from, do not copy (no licence = all rights reserved)
 
 | What | Why it matters | Licence |

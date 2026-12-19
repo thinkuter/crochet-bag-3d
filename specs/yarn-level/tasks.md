@@ -21,15 +21,15 @@ C-10 Cord texture at macro (user's ask 2026-12-19 18:31Z, "I need this by higher
 - [ ] T002 Get D-1 (stitch name/video) and D-2 (cord macro photo with ruler) from the user; fill `cord/arfil.json`.
 
 ## Phase 1: checks first (free agents, start now) 
-- [ ] T010 [P] `yarn/checks/`: C-1, C-2, C-4, C-8 on a plain curve format (polyline + diameter). Unit tests with hand-made failing cases (two crossing tubes, a gap, stretched yarn).
-- [ ] T011 [P] `yarn/checks/`: C-3 linking-number check with tests (linked rings = 1, unlinked = 0).
+- [ ] T010 [P] `yarn/checks/`: C-1, C-2, C-4, C-8 on a plain curve format (polyline + diameter). Use three-mesh-bvh (MIT) for the BVH in C-2. Unit tests with hand-made failing cases (two crossing tubes, a gap, stretched yarn).
+- [ ] T011 [P] `yarn/checks/`: C-3 linking-number check using pyknotid (MIT) in CI, with tests (linked rings = 1, unlinked = 0).
 - [ ] T012 [P] CI job: download CT2Yarn processed samples for chain + single-stitch patches (`download_data.py --sample ...`), export their yarn paths to our curve format, cache them. C-5 harness.
 
 ## Phase 2: cord (P1)
 - [ ] T020 [P] `yarn/cord/`: spline + rotation-minimising frames + tube mesh (T0: 32 verts around, dense enough along to displace each V bump; T1: 8-12 around), curvature flattening, per-strand random tile offset + twist jitter. Tests: no twist drift over 1 m of cord, seamless UV around (C-10 d).
 - [ ] T021 [P] Procedural knitted-tube bake (Actions): model the cord's tiny inner yarn as real 3D knit loops in a W-wale tube (W=4 until D-2), each loop made of filament bundles; bake height, normal, AO, filament-direction maps, tile = 8 V periods along x W wales around at 2048 x 512 (>= 128 texels per V loop), tileable both ways. Output KTX2 + PNG preview + one macro test render. Must pass C-10 a, b, d.
 - [ ] T022 Cord material: displacement at T0 from the height map, anisotropy from the direction map, sheen for the satin edge, colours beige/black from the photos. `pages/cord.html`: one strand at macro next to IMG_1145/IMG_1146 for SC-2 and C-10 c, e review.
-- [ ] T024 Cord physics + knot playground `pages/cord-sim.html`: one strand as a discrete elastic rod (stretch, bend, twist) with self-contact and friction, cross-section squash under contact, parameters in `cord/arfil.json`; drag the strand, tie an overhand knot and a slip knot live on iPhone. Must pass C-1, C-2, C-4, C-10 and hold >= 55 fps with 1 m of cord. Next after the first 6; this solver is reused by T034.
+- [ ] T024 Cord physics + knot playground `pages/cord-sim.html`, BUILT ON Knots Made Easy (behnamazimi/knots, MIT, credit it): keep its rope physics and knot steps, swap its rope for our Arfil cord (T020-T022), add touch-drag of the strand. Fall back to our own solver only where it fails the checks. Target: one strand as a discrete elastic rod (stretch, bend, twist) with self-contact and friction, cross-section squash under contact, parameters in `cord/arfil.json`; drag the strand, tie an overhand knot and a slip knot live on iPhone. Must pass C-1, C-2, C-4, C-10 and hold >= 55 fps with 1 m of cord. Next after the first 6; this solver is reused by T034.
 - [ ] T023 Target look page `pages/swatch-cmu-look.html`: a small sc swatch of interlocked loops framed like the CMU simulation image, every strand with the T021/T022 cord surface. Needs T031 + T034. This is the picture the user asked for on 2026-12-19 18:31Z.
 
 ## Phase 3: stitch library (P2)
