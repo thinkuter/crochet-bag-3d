@@ -15,6 +15,15 @@ C-7 Pattern round trip: text -> graph -> text identical; stated stitch counts ve
 C-8 Render sanity (headless): no NaN/inf vertices; no back faces visible through fabric at macro framings (ray test from 50 random macro cameras hits yarn or the inside of the piece, never empty background through a stitch that should be solid).
 C-9 Phone budget: on-screen triangles <= 400k, draw calls <= 30, textures <= 150 MB, bundle <= 15 MB (CI); fps on iPhone 17 via perf.html: swatch >= 55 fps median, bag >= 50 fps (user taps once, page reports).
 C-10 Cord texture at macro (user's ask 2026-12-19 18:31Z, "I need this by higher detailed texture", on the CMU simulation image): the interlocked loops look like that simulation, but every strand shows the Arfil cord's own surface, not a smooth tube. At the closest zoom (one cord >= 300 px wide on an iPhone screen): (a) knitted-tube V chevrons visible, wale count around = W exactly, V period within +-10% of the measured cord (D-2); (b) >= 128 texels per V loop in height/normal maps, no blur or pixel steps; (c) fine filament streaks inside each loop (2-4 texels per filament) with the highlight running along them (anisotropy direction map); (d) no seam around the tube, no visible repeat over 10 cm of cord (tile >= 8 V periods plus per-strand offset/twist jitter); (e) silhouette shows the V bumps (real displacement at T0, not only a normal map). Check: CI renders fixed macro framings and measures (a), (b), (d) from the image; the user judges (c), (e) side by side with IMG_1145/IMG_1146.
+C-11 Feels real when touched (user's ask 2026-12-19 18:37Z, "it need to feel real like real yarn and fabric when interacting with them"): dragging, pulling and dropping must read as real cord and real crochet fabric, never rubber or jelly. Measured against the real cord and a real swatch (D-6):
+  (a) weight: linear density in the sim = measured g/m (+-5%);
+  (b) stretch: 50 cm cord with a 100 g weight stretches as measured (+-1% of length); pulling twice as hard never stretches more than measured + 1%;
+  (c) bend: 10 cm cord held flat droops to the measured angle (+-5 degrees);
+  (d) friction: a slip knot pulls closed smoothly and an overhand knot never unties or passes through itself under drag;
+  (e) no wobble: after release, motion settles within 1 s with at most 2 visible bounces;
+  (f) fabric drape: 20 x 20 cm swatch hung by one corner and laid over a 10 cm cup matches photos of the real swatch in the same setup (outline overlap >= 85%);
+  (g) touch response: the grabbed point follows the finger in the same frame, 60 fps on iPhone while dragging.
+  CI checks (a)-(e) numerically; (f) by outline overlap from photos; (g) on the iPhone perf page; the user gives the final yes by touching it.
 
 ## Phase 0: setup
 - [ ] T001 Copy this spec folder into repo `specs/yarn-level/`; add credits file (CT2Yarn MIT + CC BY 4.0, CrochetPARADE GPL-3.0, three.js MIT, XPBD cloth MIT).
@@ -29,7 +38,7 @@ C-10 Cord texture at macro (user's ask 2026-12-19 18:31Z, "I need this by higher
 - [ ] T020 [P] `yarn/cord/`: spline + rotation-minimising frames + tube mesh (T0: 32 verts around, dense enough along to displace each V bump; T1: 8-12 around), curvature flattening, per-strand random tile offset + twist jitter. Tests: no twist drift over 1 m of cord, seamless UV around (C-10 d).
 - [ ] T021 [P] Procedural knitted-tube bake (Actions): model the cord's tiny inner yarn as real 3D knit loops in a W-wale tube (W=4 until D-2), each loop made of filament bundles; bake height, normal, AO, filament-direction maps, tile = 8 V periods along x W wales around at 2048 x 512 (>= 128 texels per V loop), tileable both ways. Output KTX2 + PNG preview + one macro test render. Must pass C-10 a, b, d.
 - [ ] T022 Cord material: displacement at T0 from the height map, anisotropy from the direction map, sheen for the satin edge, colours beige/black from the photos. `pages/cord.html`: one strand at macro next to IMG_1145/IMG_1146 for SC-2 and C-10 c, e review.
-- [ ] T024 Cord physics + knot playground `pages/cord-sim.html`, BUILT ON Knots Made Easy (behnamazimi/knots, MIT, credit it): keep its rope physics and knot steps, swap its rope for our Arfil cord (T020-T022), add touch-drag of the strand. Fall back to our own solver only where it fails the checks. Target: one strand as a discrete elastic rod (stretch, bend, twist) with self-contact and friction, cross-section squash under contact, parameters in `cord/arfil.json`; drag the strand, tie an overhand knot and a slip knot live on iPhone. Must pass C-1, C-2, C-4, C-10 and hold >= 55 fps with 1 m of cord. Next after the first 6; this solver is reused by T034.
+- [ ] T024 Cord physics + knot playground `pages/cord-sim.html`, BUILT ON Knots Made Easy (behnamazimi/knots, MIT, credit it): keep its rope physics and knot steps, swap its rope for our Arfil cord (T020-T022), add touch-drag of the strand. Fall back to our own solver only where it fails the checks. Target: one strand as a discrete elastic rod (stretch, bend, twist) with self-contact and friction, cross-section squash under contact, parameters in `cord/arfil.json`; drag the strand, tie an overhand knot and a slip knot live on iPhone. Must pass C-1, C-2, C-4, C-10, C-11 a-e, g and hold >= 55 fps with 1 m of cord. Next after the first 6; this solver is reused by T034.
 - [ ] T023 Target look page `pages/swatch-cmu-look.html`: a small sc swatch of interlocked loops framed like the CMU simulation image, every strand with the T021/T022 cord surface. Needs T031 + T034. This is the picture the user asked for on 2026-12-19 18:31Z.
 
 ## Phase 3: stitch library (P2)
@@ -50,8 +59,8 @@ C-10 Cord texture at macro (user's ask 2026-12-19 18:31Z, "I need this by higher
 - [ ] T052 Reuse clasp, chain, lights from `claude-design-bag` (backup first).
 
 ## Phase 6: cloth (P5)
-- [ ] T060 [P] XPBD cloth on coarse mesh (start from three.js compute cloth / jspdown), strap anchors, floor + self collision, CPU fallback.
-- [ ] T061 Shell mapping: yarn rides deformed faces; C-2 re-checked on 10 extreme drape poses (allowed penetration <= 5% of diameter in motion).
+- [ ] T060 [P] XPBD cloth on coarse mesh (C-11 e-g) (start from three.js compute cloth / jspdown), strap anchors, floor + self collision, CPU fallback.
+- [ ] T061 Shell mapping: yarn rides deformed faces; fabric must pass C-11 f, g; C-2 re-checked on 10 extreme drape poses (allowed penetration <= 5% of diameter in motion).
 - [ ] T062 `pages/bag.html` + `pages/perf.html`; iPhone check (C-9). Body avatar is a later spec.
 
 ## What free agents can start first (no user input needed)

@@ -17,7 +17,7 @@ Rule followed: search for what already solves it before any build is briefed.
 | CrochetCharts (Stitch Works) | Crochet chart editor, symbol sets (C++/Qt, archived) | GPL-3.0 | Chart symbol reference only |
 
 ## Prebuilt swaps (user, 2026-12-19 18:35-18:36Z: "Use prebuilt tools if they solve the problem" / "it has to be like this though" / "And it need to be interactive")
-Bar for a swap: the result must still be the real cord simulated, real knots and patterns made from it, live and touchable in the browser. Licences read 18:40Z from GitHub repo records.
+Bar for a swap: the result must still be the real cord simulated, real knots and patterns made from it, live and touchable in the browser, and it must feel real when touched (C-11, user 18:37Z). A prebuilt solver that feels like rubber or jelly fails C-11 and gets replaced by PositionBasedDynamics' Cosserat rods. Licences read 18:40Z from GitHub repo records.
 
 | Task | Prebuilt | Licence | Decision |
 |---|---|---|---|

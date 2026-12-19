@@ -43,6 +43,7 @@ SC-3 Automated checks in `tasks.md` (C-1 to C-9) all pass in CI for every stitch
 SC-4 iPhone 17 Safari: 20 x 20 stitch swatch at macro zoom >= 55 fps median; whole bag >= 50 fps; first view < 3 s on Wi-Fi; memory < 400 MB.
 SC-5 Editing a stitch updates 3D, chart and text in < 1 s on iPhone for a bag-size piece.
 SC-6 Run cost is $0.
+SC-7 Touching it feels real: cord and fabric pass C-11, and the user, dragging the cord and the swatch on their iPhone, says it moves like the real thing.
 
 ## Out of scope (this spec)
 Garments on a body avatar (only the cloth core is built; avatar is a later spec), ads/TikTok render, shop/checkout, AI pattern-from-photo.
@@ -52,4 +53,5 @@ D-1 Which stitch is in the maker's fabric (my guess: V-stitch family, ~60%). One
 D-2 Cord measurements: a macro photo of cord next to a ruler (diameter, V spacing, wales).
 D-3 Instruction languages: US terms only, or US + UK, or also Arabic.
 D-4 First stitch set: the maker's stitch + ch, sl st, sc, hdc, dc, bobble (proposed) or a different list.
+D-6 Feel measurements of the real cord and a swatch (5 minutes, kitchen scale + ruler + phone): weigh 1 m of cord; hang 50 cm with a 100 g weight and measure the stretch; photo of 10 cm of cord held flat off a table edge; photos of a 20 x 20 cm swatch hung by one corner and laid over a cup.
 D-5 Whether to ask the Crochet Sim author for a licence (their engine is the closest match; without one we only learn from it).
