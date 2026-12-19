@@ -21,7 +21,7 @@ jobs:
       - id: m
         run: |
           case "$WAVE" in *[!a-zA-Z0-9._-]*) echo "bad wave"; exit 1;; esac
-          if [ "$(date -u +%H%M)" -ge 1935 ]; then echo "too late: everything stops by 20:00 UTC"; exit 1; fi
+          if [ "$(date -u +%Y%m%d%H%M)" -ge 202612200635 ]; then echo "too late: everything stops by 07:00 UTC 2026-12-20"; exit 1; fi
           echo "matrix=$(node -e "process.stdout.write(JSON.stringify(require('./waves/'+process.env.WAVE+'.json')))")" >> "$GITHUB_OUTPUT"
   run:
     needs: plan
