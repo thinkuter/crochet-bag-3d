@@ -29,3 +29,27 @@ utc	run	wave	part	model	pass	rounds	http429	httpErr	seconds	chosen	error
 2026-12-19T20:36	50534471498	w10	y-t072	kilo-nemotron-super	true	3	0	0	151	false	
 2026-12-19T20:36	50534471498	w10	y-t072	nim-glm	true	2	0	0	388	true	
 2026-12-19T20:36	50534471498	w10	y-t072	nim-minimax	false	1	0	3	922	false	fetch fetch failed
+2026-12-19T23:45	50553342642	w11	y-t010	jcode-kilo-nemotron-super	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t010	jcode-nim-kimi	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t010	jcode-nim-minimax	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t011	jcode-kilo-nemotron-super	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t011	jcode-nim-kimi	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t011	jcode-nim-minimax	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t012	jcode-kilo-nemotron-super	false	4	0	4	1111	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t012	jcode-nim-kimi	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t012	jcode-nim-minimax	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t021	jcode-kilo-nemotron-super	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t021	jcode-nim-kimi	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t021	jcode-nim-minimax	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t024	jcode-kilo-nemotron-super	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t024	jcode-nim-kimi	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t024	jcode-nim-minimax	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t040	jcode-kilo-nemotron-super	true	3	0	3	1055	true	
+2026-12-19T23:45	50553342642	w11	y-t040	jcode-nim-kimi	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t040	jcode-nim-minimax	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t070	jcode-kilo-nemotron-super	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t070	jcode-nim-kimi	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t070	jcode-nim-minimax	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t071	jcode-kilo-nemotron-super	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t071	jcode-nim-kimi	false	4	0	4	1110	false	check not passed
+2026-12-19T23:45	50553342642	w11	y-t071	jcode-nim-minimax	false	4	0	4	1110	false	check not passed
