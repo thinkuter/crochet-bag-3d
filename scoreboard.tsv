@@ -1,0 +1,4 @@
+utc	run	wave	part	model	pass	rounds	http429	httpErr	seconds	chosen	error
+2026-12-19T14:49	50499058894	w3	shell	glm-flash	false	4	1	3	1128	false	check not passed
+2026-12-19T14:49	50499058894	w3	shell	kilo-nemotron	true	1	0	0	128	true	
+2026-12-19T14:49	50499058894	w3	shell	nemotron-ultra	true	1	0	0	161	false	
