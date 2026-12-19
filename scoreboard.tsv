@@ -1,0 +1,31 @@
+utc	run	wave	part	model	pass	rounds	http429	httpErr	seconds	chosen	error
+2026-12-19T20:36	50534471498	w10	y-t010	kilo-nemotron-super	false	1	0	3	922	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t010	nim-glm	false	3	0	2	1150	false	deadline
+2026-12-19T20:36	50534471498	w10	y-t010	nim-minimax	false	1	0	3	922	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t011	kilo-nemotron-super	false	2	0	3	1150	false	deadline
+2026-12-19T20:36	50534471498	w10	y-t011	nim-glm	false	3	0	2	1150	false	deadline
+2026-12-19T20:36	50534471498	w10	y-t011	nim-minimax	false	1	0	3	922	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t012	kilo-nemotron-super	false	1	0	3	922	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t012	nim-glm	false	1	0	3	922	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t012	nim-minimax	false	1	0	3	922	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t020	kilo-nemotron-super	true	2	0	0	320	true	
+2026-12-19T20:36	50534471498	w10	y-t020	nim-glm	false	1	0	3	922	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t020	nim-minimax	false	1	0	3	922	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t021	kilo-nemotron-super	false	1	0	3	923	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t021	nim-glm	false	1	0	3	923	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t021	nim-minimax	false	1	0	3	923	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t024	kilo-nemotron-super	false	3	0	3	1150	false	deadline
+2026-12-19T20:36	50534471498	w10	y-t024	nim-glm	false	1	0	3	923	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t024	nim-minimax	false	1	0	3	923	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t040	kilo-nemotron-super	false	4	0	0	474	false	check not passed
+2026-12-19T20:36	50534471498	w10	y-t040	nim-glm	false	1	0	3	923	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t040	nim-minimax	false	1	0	3	923	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t070	kilo-nemotron-super	false	1	0	3	922	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t070	nim-glm	false	2	0	3	1150	false	deadline
+2026-12-19T20:36	50534471498	w10	y-t070	nim-minimax	false	1	0	3	922	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t071	kilo-nemotron-super	false	1	0	3	923	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t071	nim-glm	false	3	0	2	1150	false	deadline
+2026-12-19T20:36	50534471498	w10	y-t071	nim-minimax	false	1	0	3	923	false	fetch fetch failed
+2026-12-19T20:36	50534471498	w10	y-t072	kilo-nemotron-super	true	3	0	0	151	false	
+2026-12-19T20:36	50534471498	w10	y-t072	nim-glm	true	2	0	0	388	true	
+2026-12-19T20:36	50534471498	w10	y-t072	nim-minimax	false	1	0	3	922	false	fetch fetch failed
