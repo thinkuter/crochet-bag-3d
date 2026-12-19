@@ -1,0 +1,10 @@
+utc	run	wave	part	model	pass	rounds	http429	httpErr	seconds	chosen	error
+2026-12-19T17:38	50516321804	w5	blender-bake	nim-glm	false	2	0	3	1150	false	deadline
+2026-12-19T17:38	50516321804	w5	blender-bake	nim-kimi	false	1	0	3	924	false	fetch fetch failed
+2026-12-19T17:38	50516321804	w5	blender-bake	nim-minimax	false	1	0	3	923	false	fetch fetch failed
+2026-12-19T17:38	50516321804	w5	shell	nim-glm	false	3	0	2	1150	false	deadline
+2026-12-19T17:38	50516321804	w5	shell	nim-kimi	false	1	0	3	923	false	fetch fetch failed
+2026-12-19T17:38	50516321804	w5	shell	nim-minimax	false	1	0	3	923	false	fetch fetch failed
+2026-12-19T17:38	50516321804	w5	tests	nim-glm	true	3	0	0	742	true	
+2026-12-19T17:38	50516321804	w5	tests	nim-kimi	false	1	0	3	923	false	fetch fetch failed
+2026-12-19T17:38	50516321804	w5	tests	nim-minimax	false	1	0	3	923	false	fetch fetch failed
