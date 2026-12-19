@@ -15,8 +15,9 @@ A phone-first website that presents one crochet bag in 3D: a boxy beige flap cro
   - CT2Yarn (code MIT, scan data CC BY 4.0, DOI 10.5281/zenodo.22822228), reference yarn paths for checks.
   - three-mesh-bvh (MIT), BVH for the no-intersection check (C-2).
   - pyknotid (MIT), linking numbers for the interlock check (C-3).
-  - Knots Made Easy by Behnam Azimi (MIT, github.com/behnamazimi/knots), rope physics and knot steps for T024 candidate A.
-  - Jolt Physics by Jorrit Rouwe and JoltPhysics.js (MIT), soft-body rod for T024 candidate B and cloth for T060.
+  - Knots Made Easy by Behnam Azimi (MIT, github.com/behnamazimi/knots), rope physics and knot steps for T024 (the only T024 engine).
+  - Jolt Physics by Jorrit Rouwe and JoltPhysics.js (MIT), soft-body cloth for T060 (used in Horizon Forbidden West and Death Stranding 2).
+  - PositionBasedDynamics by Jan Bender (MIT), Cosserat rods: T024 fallback only if Knots Made Easy fails C-11.
   - DisMech dismech-rods (GPL-3.0), offline yarn relaxation for T034 (later, Actions only).
   - three-gpu-pathtracer (MIT), photoreal stills; cord material is three.js MeshPhysicalMaterial anisotropy + sheen (T022).
 - HDRI: Poly Haven "Studio Small 09" (CC0), linked, not committed.
