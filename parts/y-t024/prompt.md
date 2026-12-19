@@ -11,3 +11,6 @@ Rules for every file you write:
 - Units: metres unless named otherwise. No NaN, ever (guard zero-length vectors and repeated points).
 - Put a licence/credit header comment at the top of each file: "SPDX-License-Identifier: GPL-3.0-or-later" plus credits named below.
 - Your own tests go in the test file listed; they must exit 1 on failure. The planner also runs hidden acceptance checks with the exact API below; the check output is sent back to you if something fails.
+
+## C-12 Always clean (spec 3397b62)
+Nothing may overlap. Expose `displacementPeak` (metres, texture bump height) on the sim object. Min distance between any two non-adjacent cord points, and cord vs floor/hand target, must be >= 2*(radius+displacementPeak) every frame. Collision radius = radius + displacementPeak + 2% margin. Touching cords flatten, never cross. Contact pass runs before each frame draws.
