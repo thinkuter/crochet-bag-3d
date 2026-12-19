@@ -64,6 +64,11 @@ jobs:
       - name: three-mesh-bvh (MIT, job only)
         if: matrix.needs == 'bvh'
         run: npm i --no-save --no-audit --no-fund --loglevel=error three-mesh-bvh@0.9.1
+      - name: IPC Toolkit ipctk (MIT, job only)
+        if: matrix.needs == 'ipctk'
+        run: |
+          pip install -q ipctk numpy
+          python3 -c "import ipctk, numpy; print('ipctk', getattr(ipctk,'__version__','?'), 'numpy', numpy.__version__)"
       - name: pyknotid (MIT, job only)
         if: matrix.needs == 'pyknotid'
         run: |

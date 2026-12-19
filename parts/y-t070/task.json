@@ -1,0 +1,18 @@
+{
+ "part": "y-t070",
+ "files": [
+  "yarn/checks/slider-check.mjs",
+  "yarn/checks/slider_ccd.py",
+  "yarn/checks/slider-check.test.mjs"
+ ],
+ "kind": "yarn",
+ "needs": "ipctk",
+ "rounds": 4,
+ "max_tokens": 14000,
+ "brief": [
+  "specs/yarn-level/spec.md",
+  "specs/yarn-level/plan.md",
+  "specs/yarn-level/tasks.md",
+  "specs/yarn-level/research.md"
+ ]
+}

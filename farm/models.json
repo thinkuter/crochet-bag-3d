@@ -58,6 +58,12 @@
  "kilo-nemotron-super": {
   "url": "https://api.kilo.ai/api/openrouter/chat/completions",
   "keyEnv": null,
-  "model": "nvidia/nemotron-3.5-super-vl:free"
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "extra": {
+   "max_tokens": 32000,
+   "reasoning": {
+    "effort": "low"
+   }
+  }
  }
 }
