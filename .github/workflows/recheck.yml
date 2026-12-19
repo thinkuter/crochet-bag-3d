@@ -1,0 +1,74 @@
+name: recheck
+run-name: "recheck ${{ github.ref_name }}"
+# Re-run part checks on files already in the checked-out branch (no model calls).
+on:
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: "Comma list of parts"
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    env:
+      PARTS: ${{ inputs.parts }}
+    steps:
+      - id: m
+        run: |
+          case "$PARTS" in *[!a-z0-9,-]*) echo "bad parts"; exit 1;; esac
+          echo "matrix=$(node -e "process.stdout.write(JSON.stringify(process.env.PARTS.split(',')))")" >> "$GITHUB_OUTPUT"
+  check:
+    needs: plan
+    name: ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install job-only tools (three MIT, puppeteer-core Apache-2.0)
+        run: |
+          npm i --no-save --no-audit --no-fund --loglevel=error puppeteer-core@24 three@0.174.0
+          mkdir -p vendor/three && cp -r node_modules/three/build node_modules/three/examples node_modules/three/LICENSE vendor/three/
+          echo "CHROME=$(command -v google-chrome || command -v chromium || command -v chromium-browser)" >> "$GITHUB_ENV"
+      - name: Blender 4.5.18 (job only)
+        if: startsWith(matrix.part, 'blender')
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3 libgl1 libegl1 >/dev/null
+          curl -sSL https://download.blender.org/release/Blender4.5/blender-4.5.18-linux-x64.tar.xz | tar -xJ -C "$RUNNER_TEMP"
+          echo "BLENDER=$RUNNER_TEMP/blender-4.5.18-linux-x64/blender" >> "$GITHUB_ENV"
+      - name: CrochetPARADE (GPL-3.0, pinned, job only)
+        if: matrix.part == 'pattern'
+        run: |
+          git init -q "$RUNNER_TEMP/CrochetPARADE" && cd "$RUNNER_TEMP/CrochetPARADE"
+          git remote add origin https://codeberg.org/crochetparade/CrochetPARADE.git
+          git fetch -q --depth 1 origin be11c8b0a37f2fdeaca39bd2c1cd2b0cc7fc281d && git checkout -q FETCH_HEAD
+          echo "VENDOR=$RUNNER_TEMP/CrochetPARADE" >> "$GITHUB_ENV"
+          echo "SOLVE_TIMEOUT_MS=600000" >> "$GITHUB_ENV"
+      - name: Check
+        run: |
+          mkdir -p out/gen
+          set +e; sh "parts/$PART/check.sh" "$PWD" "$PWD/out/gen" > out/check.log 2>&1; code=$?; set -e
+          tail -c 3000 out/check.log
+          echo "{\"part\":\"$PART\",\"pass\":$([ $code = 0 ] && echo true || echo false)}" > out/recheck.json
+          cat out/recheck.json
+          exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recheck-${{ matrix.part }}
+          path: out/
+          if-no-files-found: warn
+          retention-days: 14
