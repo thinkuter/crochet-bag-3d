@@ -1,0 +1,2 @@
+export function buildStripe(THREE, { yarn }) { const g = new THREE.Group(); g.name = 'stripe'; const s = new THREE.Mesh(new THREE.BoxGeometry(0.224, 0.012, 0.004), yarn('black', 'sc')); s.position.set(0, 0, 0.04); g.add(s);
+  const c = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.224, 8), yarn('beige', 'cord')); c.rotation.z = Math.PI / 2; c.position.set(0, -0.008, 0.04); c.name = 'cordEdge'; g.add(c); return g; }

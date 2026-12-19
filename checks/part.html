@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/examples/jsm/"}}</script></head>
+<body><script type="module">
+import * as THREE from 'three';
+import { runAssert } from './assert.js';
+const part = new URLSearchParams(location.search).get('part');
+const msgs = [];
+try {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setSize(600, 600); document.body.appendChild(renderer.domElement);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x222222, 2)); const d = new THREE.DirectionalLight(0xffffff, 2); d.position.set(1, 2, 3); scene.add(d);
+  const cam = new THREE.PerspectiveCamera(35, 1, 0.001, 50);
+  const file = part === 'yarn' ? 'yarn-material' : part;
+  const mod = await import(`../src/parts/${file}.js`);
+  const obj = await runAssert(part, THREE, mod, { scene, renderer, msgs });
+  if (obj) scene.add(obj);
+  const box = new THREE.Box3().setFromObject(scene.children.at(-1));
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3()).length() || 0.3;
+  cam.position.copy(c).add(new THREE.Vector3(0.3, 0.25, 1).normalize().multiplyScalar(s * 1.6)); cam.lookAt(c);
+  renderer.render(scene, cam);
+  const px = new Uint8Array(4 * 600 * 600); const gl = renderer.getContext(); gl.readPixels(0, 0, 600, 600, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  let lit = 0; for (let i = 0; i < px.length; i += 4) if (px[i] + px[i + 1] + px[i + 2] > 30) lit++;
+  if (lit / (600 * 600) < 0.01) msgs.push('FAIL render: almost nothing visible (' + lit + ' lit px)');
+} catch (e) { msgs.push('FAIL exception: ' + (e.stack || e.message)); }
+window.__check = { pass: !msgs.some(m => m.startsWith('FAIL')), msgs };
+</script></body></html>

@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three/build/three.module.js"}}</script></head><body><script type="module">
+// Fixture with the same test API as the real page (window.__ready, __story, __fps)
+import * as THREE from 'three';
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setPixelRatio(devicePixelRatio); r.setSize(innerWidth, innerHeight); document.body.appendChild(r.domElement);
+const s = new THREE.Scene(); const c = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.01, 10); c.position.z = 1;
+const m = new THREE.Mesh(new THREE.TorusKnotGeometry(0.15, 0.05, 128, 16), new THREE.MeshNormalMaterial()); s.add(m);
+const ts = []; let beat = 0;
+r.setAnimationLoop(t => { ts.push(t); while (ts.length && t - ts[0] > 2000) ts.shift(); m.rotation.y = t / 1000 + beat; r.render(s, c); window.__ready = true; });
+window.__fps = () => ts.length > 1 ? (ts.length - 1) * 1000 / (ts.at(-1) - ts[0]) : 0;
+window.__story = { beats: ['fibre', 'bobbles', 'clasp', 'hero'], go: i => new Promise(res => { beat = i; c.position.z = 1 - i * 0.1; setTimeout(res, 400); }) };
+</script></body></html>

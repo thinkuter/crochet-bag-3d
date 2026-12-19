@@ -1,0 +1,10 @@
+{
+ "part": "blender-bake",
+ "files": [
+  "blender/bake_textures.py"
+ ],
+ "kind": "blender",
+ "needs": "blender",
+ "rounds": 4,
+ "max_tokens": 12000
+}

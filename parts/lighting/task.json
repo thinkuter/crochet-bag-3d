@@ -1,0 +1,10 @@
+{
+ "part": "lighting",
+ "files": [
+  "src/parts/lighting.js"
+ ],
+ "kind": "web",
+ "needs": "chrome",
+ "rounds": 4,
+ "max_tokens": 9000
+}

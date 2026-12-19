@@ -1,0 +1,10 @@
+{
+ "part": "pattern",
+ "files": [
+  "pattern/bag.txt"
+ ],
+ "kind": "pattern",
+ "needs": "crochetparade",
+ "rounds": 4,
+ "max_tokens": 9000
+}

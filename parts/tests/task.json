@@ -1,0 +1,10 @@
+{
+ "part": "tests",
+ "files": [
+  "test/e2e.mjs"
+ ],
+ "kind": "tests",
+ "needs": "chrome",
+ "rounds": 4,
+ "max_tokens": 9000
+}

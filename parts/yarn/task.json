@@ -1,0 +1,10 @@
+{
+ "part": "yarn",
+ "files": [
+  "src/parts/yarn-material.js"
+ ],
+ "kind": "web",
+ "needs": "chrome",
+ "rounds": 4,
+ "max_tokens": 9000
+}

@@ -1,0 +1,67 @@
+[
+ {
+  "part": "yarn",
+  "models": "nemotron-ultra,gemini-flash,glm-flash",
+  "needs": "chrome"
+ },
+ {
+  "part": "flap",
+  "models": "nemotron-ultra,gemini-flash,or-qwen-coder",
+  "needs": "chrome"
+ },
+ {
+  "part": "stripe",
+  "models": "nemotron-ultra,glm-flash,kilo-nemotron",
+  "needs": "chrome"
+ },
+ {
+  "part": "body",
+  "models": "nemotron-ultra,gemini-flash,cf-llama",
+  "needs": "chrome"
+ },
+ {
+  "part": "clasp",
+  "models": "nemotron-ultra,glm-flash,or-qwen-coder",
+  "needs": "chrome"
+ },
+ {
+  "part": "chain",
+  "models": "nemotron-ultra,gemini-flash,kilo-nemotron",
+  "needs": "chrome"
+ },
+ {
+  "part": "tassel",
+  "models": "nemotron-ultra,glm-flash,ovh-llama",
+  "needs": "chrome"
+ },
+ {
+  "part": "lighting",
+  "models": "nemotron-ultra,gemini-flash,or-qwen-coder",
+  "needs": "chrome"
+ },
+ {
+  "part": "shell",
+  "models": "nemotron-ultra,gemini-flash,glm-flash",
+  "needs": "chrome"
+ },
+ {
+  "part": "tests",
+  "models": "nemotron-ultra,glm-flash,cf-llama",
+  "needs": "chrome"
+ },
+ {
+  "part": "blender-build",
+  "models": "nemotron-ultra,gemini-flash,or-qwen-coder",
+  "needs": "blender"
+ },
+ {
+  "part": "blender-bake",
+  "models": "nemotron-ultra,gemini-flash,glm-flash",
+  "needs": "blender"
+ },
+ {
+  "part": "pattern",
+  "models": "nemotron-ultra,glm-flash,ovh-llama",
+  "needs": "crochetparade"
+ }
+]

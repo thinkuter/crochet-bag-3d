@@ -1,0 +1,12 @@
+{
+ "part": "shell",
+ "files": [
+  "index.html",
+  "src/main.js",
+  "src/style.css"
+ ],
+ "kind": "page",
+ "needs": "chrome",
+ "rounds": 4,
+ "max_tokens": 12000
+}

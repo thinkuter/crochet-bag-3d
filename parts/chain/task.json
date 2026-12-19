@@ -1,0 +1,10 @@
+{
+ "part": "chain",
+ "files": [
+  "src/parts/chain.js"
+ ],
+ "kind": "web",
+ "needs": "chrome",
+ "rounds": 4,
+ "max_tokens": 9000
+}

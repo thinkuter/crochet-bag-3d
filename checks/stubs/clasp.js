@@ -1,0 +1,1 @@
+export function buildClasp(THREE, { gold }) { const g = new THREE.Group(); g.name = 'clasp'; const p = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.016, 0.004), gold); p.position.set(0, -0.012, 0.045); g.add(p); return g; }

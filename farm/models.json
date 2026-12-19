@@ -1,0 +1,37 @@
+{
+ "nemotron-ultra": {
+  "url": "https://integrate.api.nvidia.com/v1/chat/completions",
+  "keyEnv": "NVIDIA_API_KEY",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "gemini-flash": {
+  "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "keyEnv": "GEMINI_API_KEY",
+  "model": "gemini-flash-latest"
+ },
+ "glm-flash": {
+  "url": "https://api.z.ai/api/paas/v4/chat/completions",
+  "keyEnv": "ZAI_API_KEY",
+  "model": "glm-4.5-flash"
+ },
+ "cf-llama": {
+  "url": "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions",
+  "keyEnv": "CLOUDFLARE_API_KEY",
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+ },
+ "ovh-llama": {
+  "url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
+  "keyEnv": null,
+  "model": "Meta-Llama-3_3-70B-Instruct"
+ },
+ "kilo-nemotron": {
+  "url": "https://api.kilo.ai/api/openrouter/chat/completions",
+  "keyEnv": null,
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+ },
+ "or-qwen-coder": {
+  "url": "https://openrouter.ai/api/v1/chat/completions",
+  "keyEnv": "OPENROUTER_API_KEY",
+  "model": "qwen/qwen3-coder:free"
+ }
+}

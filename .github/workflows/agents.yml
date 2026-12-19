@@ -1,0 +1,102 @@
+name: agents
+run-name: "agents ${{ inputs.wave }}"
+on:
+  workflow_dispatch:
+    inputs:
+      wave:
+        description: "File under waves/ without .json"
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    env:
+      WAVE: ${{ inputs.wave }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          case "$WAVE" in *[!a-zA-Z0-9._-]*) echo "bad wave"; exit 1;; esac
+          if [ "$(date -u +%H%M)" -ge 1935 ]; then echo "too late: everything stops by 20:00 UTC"; exit 1; fi
+          echo "matrix=$(node -e "process.stdout.write(JSON.stringify(require('./waves/'+process.env.WAVE+'.json')))")" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    name: ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      PART: ${{ matrix.part }}
+      MODELS: ${{ matrix.models }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install job-only tools (three MIT, puppeteer-core Apache-2.0)
+        run: |
+          npm i --no-save --no-audit --no-fund --loglevel=error puppeteer-core@24 three@0.174.0
+          mkdir -p vendor/three && cp -r node_modules/three/build node_modules/three/examples node_modules/three/LICENSE vendor/three/
+          echo "CHROME=$(command -v google-chrome || command -v chromium || command -v chromium-browser)" >> "$GITHUB_ENV"
+      - name: Blender 4.5.18 (job only)
+        if: matrix.needs == 'blender'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3 libgl1 libegl1 >/dev/null
+          curl -sSL https://download.blender.org/release/Blender4.5/blender-4.5.18-linux-x64.tar.xz | tar -xJ -C "$RUNNER_TEMP"
+          echo "BLENDER=$RUNNER_TEMP/blender-4.5.18-linux-x64/blender" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/blender-4.5.18-linux-x64/blender" -b --version | head -1
+      - name: CrochetPARADE (GPL-3.0, pinned, job only)
+        if: matrix.needs == 'crochetparade'
+        run: |
+          git init -q "$RUNNER_TEMP/CrochetPARADE" && cd "$RUNNER_TEMP/CrochetPARADE"
+          git remote add origin https://codeberg.org/crochetparade/CrochetPARADE.git
+          git fetch -q --depth 1 origin be11c8b0a37f2fdeaca39bd2c1cd2b0cc7fc281d && git checkout -q FETCH_HEAD
+          echo "VENDOR=$RUNNER_TEMP/CrochetPARADE" >> "$GITHUB_ENV"
+          echo "SOLVE_TIMEOUT_MS=600000" >> "$GITHUB_ENV"
+      - name: Free agents (3 per job)
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          AGENT_MINUTES: "19"
+        run: node farm/run-slot.mjs "$PART" "$MODELS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.part }}
+          path: out/
+          if-no-files-found: warn
+          retention-days: 14
+  collect:
+    needs: [plan, run]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      WAVE: ${{ inputs.wave }}
+      RUN_ID: ${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: ${{ runner.temp }}/arts
+          merge-multiple: true
+      - run: node farm/collect.mjs "$RUNNER_TEMP/arts"
+      - name: Push results to a review branch
+        run: |
+          git config user.name "crochet-bag-3d farm" && git config user.email "actions@users.noreply.github.com"
+          git checkout -b "wave/$WAVE-$RUN_ID"
+          git add -A && git commit -qm "wave $WAVE run $RUN_ID: free-agent results" && git push -q origin HEAD
