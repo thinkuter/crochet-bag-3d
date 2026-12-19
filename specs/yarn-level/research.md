@@ -63,6 +63,7 @@ What is hard (for planning): one cord tying knots live = solved (rods with self-
 - Yarnify3D (yarnify3d.com, free beta): pattern editor + live 3D + PDF.
 - Knotly (knotly.com): "lifelike" 3D crochet simulator for amigurumi.
 - Pixlaine: pixel/tapestry crochet charts + amigurumi 3D.
+- knotjam.com (user 2026-12-19 ~20:10Z): free, closed, on-device web app; per the user, Cosserat-rod XPBD in Rust/WASM ("avbd_*" solver in its bundle) and WebGPU braided/twisted yarn with contact squash and soft shadows; no source, no licence, no import/export. BENCHMARK ONLY (C-15): look, knots and feel targets; copy nothing (specs/product B-1..B-5). Our open, self-contained engine must match it; D-8 later: licence or our own open version.
 Gap none of them fill (as far as their pages show): flat-fabric bags and clothes, real cord type (knitted tube), zoom to yarn level, shop/customer view. That gap is ours.
 
 ## Cord read (photos IMG_1143, IMG_1144-1147, earlier IMG_1114)

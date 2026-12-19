@@ -84,6 +84,9 @@ C-14 Look check, CMU "simulation" render (headless three.js render of a fixed 8 
   d. Clean: C-12 a-c pass on the rendered pose; no NaN, no z-fighting (two renders 1 frame apart differ by < 1% of pixels).
   e. Background and framing: black background, one strand colour per C-10 colours; the user gives the final yes side by side with the CMU image (the image itself is not stored in the repo).
 
+C-15 Benchmark vs knotjam.com (user ~20:10Z; testing only, see specs/product/spec.md B-1..B-3). A CI job (dispatch only) opens knotjam.com in headless Chrome, and our slider page, at matched framings: one straight cord, one overhand knot, close-up of a crossing. It saves screenshots as a 7-day CI artifact only (never committed) and commits only numbers: tube roundness R2, sheen ratio, contact darkening/width (C-14 measures), fps over 10 s of drag. Pass: each of our numbers >= knotjam's minus 10%. Feel (drag, pull, drop) is judged by the user on iPhone from a side-by-side sheet. If knotjam does not render headless (WebGPU), mark that line UNVERIFIED and the user judges from their own screenshots. No code, asset or bundle content from knotjam is read beyond what a browser shows.
+C-16 Pattern round trip (product goal G5): CrochetPARADE text -> stitch graph -> 3D -> stitch graph -> CrochetPARADE text gives the same graph (same stitches, parents, colours, order) for every pattern in stops.json and both products; a deliberately broken pattern is rejected with its line number. Crochetability (G3): a refused edit names the reason.
+
 ## Phase 7: complexity slider (P6) (checks first; user ~19:40Z)
 - [ ] T070 [P] `yarn/checks/slider-check.mjs` + CI python `yarn/checks/slider_ccd.py` (ipctk, MIT): C-13 a-d on a baked frame file (format: `{rest_length, diameter, frames:[[x,y,z,...] per strand]}`). Tests with hand-made bad cases: a frame jump > 0.25 D, two strands crossing between frames (frames clean, motion not), stretched cord.
 - [ ] T071 [P] `yarn/checks/look-check.mjs`: C-14 a-d from a mesh + a headless render (Playwright + three.js). Tests: a flat ribbon fails a, a matte tube fails b, a hard-edged shadow fails c, a good tube passes.
@@ -92,6 +95,12 @@ C-14 Look check, CMU "simulation" render (headless three.js render of a fixed 8 
 - [ ] T074 `pages/slider.html`: slider + knot/pattern/product pickers scrubbing baked frames, FR-15 look (MeshPhysicalMaterial sheen, soft shadow map, GTAO). Must pass C-9, C-13, C-14 and SC-8.
 - [ ] T075 Product: knotted net shawl with long fringe: net of knots at mesh nodes (picked knot), fringe cords >= 25 cm hanging from one edge; pattern text + bake. C-1..C-4, C-12, C-13 d-e.
 - [ ] T076 Product: flap bag stop reuses T050; C-13 d-e.
+
+## Phase 8: Knot Jam for crochet (specs/product, checks first)
+- [ ] T080 [P] `checks/bench/knotjam.mjs` (harness, mine): C-15 screenshot+measure job using T071's measures; artifact-only screenshots.
+- [ ] T081 [P] `yarn/pattern/roundtrip.mjs`: C-16 CrochetPARADE <-> stitch graph round trip + crochetability check with reasons. Needs T040.
+- [ ] T082 `yarn/export/bundle.mjs`: PG-3 export bundle (pattern.txt, chart.svg, CrochetPARADE text, materials). Needs T081.
+- [ ] T083 `pages/studio.html`: G1-G4 flow on a product: handle, personalise (stitch, colour, size), refuse non-crochetable edits, export. C-9, C-12, C-13, C-16.
 
 ## What free agents can start first (no user input needed)
 T010, T011, T012, T020, T021, T040; then T070, T071, T072 (checks and data for the slider). They need nothing from D-1..D-5 and make every later task checkable.

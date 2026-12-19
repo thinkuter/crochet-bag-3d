@@ -2,6 +2,7 @@
 
 Spec Kit `spec.md`. Branch name when built: `yarn-level`. Created 2026-12-19 17:50 UTC.
 Supersedes the fabric surface of `specs/claude-design-bag` (clasp, chain, lighting may be reused).
+Serves the top-level product goal `specs/product/spec.md` ("Knot Jam for crochet", user 2026-12-19 ~20:10Z); benchmark knotjam.com, testing only (C-15).
 
 ## User's words (2026-12-19 17:34-17:36 UTC)
 "make a highly detailed 3d model of the yarn than use it to make actual 3d knots and patterns with no visual problems so you can zoom in to actual yarn fabric and see the knots and patterns in full detail than use that to make a complexe model for the bag"
