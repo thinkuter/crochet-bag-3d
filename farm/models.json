@@ -33,5 +33,20 @@
   "url": "https://openrouter.ai/api/v1/chat/completions",
   "keyEnv": "OPENROUTER_API_KEY",
   "model": "qwen/qwen3-coder:free"
+ },
+ "nim-kimi": {
+  "url": "https://integrate.api.nvidia.com/v1/chat/completions",
+  "keyEnv": "NVIDIA_API_KEY",
+  "model": "moonshotai/kimi-k3.1-pro"
+ },
+ "nim-glm": {
+  "url": "https://integrate.api.nvidia.com/v1/chat/completions",
+  "keyEnv": "NVIDIA_API_KEY",
+  "model": "z-ai/glm-5.3-flash"
+ },
+ "nim-minimax": {
+  "url": "https://integrate.api.nvidia.com/v1/chat/completions",
+  "keyEnv": "NVIDIA_API_KEY",
+  "model": "minimaxai/minimax-m3.1-flash"
  }
 }

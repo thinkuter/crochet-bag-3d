@@ -1,0 +1,17 @@
+[
+ {
+  "part": "shell",
+  "models": "nim-kimi,nim-glm,nim-minimax",
+  "needs": "chrome"
+ },
+ {
+  "part": "blender-bake",
+  "models": "nim-kimi,nim-glm,nim-minimax",
+  "needs": "blender"
+ },
+ {
+  "part": "tests",
+  "models": "nim-kimi,nim-glm,nim-minimax",
+  "needs": "chrome"
+ }
+]

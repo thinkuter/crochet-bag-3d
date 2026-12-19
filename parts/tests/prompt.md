@@ -1,1 +1,7 @@
 Write test/e2e.mjs per the contract: `node test/e2e.mjs <url> <outDir>`. Use `import puppeteer from 'puppeteer-core'` with executablePath process.env.CHROME, args ['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'], viewport 390x844 deviceScaleFactor 2. Record console errors (type 'error'), page errors and failed requests. Wait for window.__ready === true (90 s). For each beat i: await page.evaluate(i => window.__story.go(i), i); screenshot `${outDir}/${i}-${beat}.png`. In the hero beat wait 3 s then fps = await page.evaluate(() => window.__fps()). Write report.json {pass, consoleErrors, pageErrors, failedRequests, fps, shots}; pass = all errors 0 and 4 shots and fps > 0. mkdir outDir recursively. Exit code 0 if pass else 1. Always close the browser.
+
+
+## Lessons from the last check (must follow)
+- Run failed with: `TimeoutError: Navigation timeout of 180000 ms exceeded` at `page.goto(url, {waitUntil:'networkidle0'})`. Software WebGL (swiftshader) runs a render loop that keeps the page busy, so networkidle0 never settles. Use `await page.goto(url, {waitUntil: 'domcontentloaded', timeout: 120000})`, then `await page.waitForFunction(() => window.__ready === true, {timeout: 150000, polling: 500})`.
+- Keep the whole run under 220 s: after each `__story.go(i)` (await its promise) wait 600 ms, then screenshot. Use `page.screenshot({path, captureBeyondViewport: false})`.
+- Use `protocolTimeout: 200000` in puppeteer.launch so slow software frames do not abort screenshots.
