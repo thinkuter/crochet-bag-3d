@@ -1,0 +1,19 @@
+{
+ "part": "y-t012",
+ "files": [
+  "yarn/data/ct2yarn-export.mjs",
+  "yarn/checks/chamfer.mjs",
+  "yarn/data/ct2yarn.test.mjs"
+ ],
+ "kind": "yarn",
+ "needs": "",
+ "rounds": 4,
+ "max_tokens": 12000,
+ "brief": [
+  "specs/yarn-level/spec.md",
+  "specs/yarn-level/plan.md",
+  "specs/yarn-level/tasks.md",
+  "specs/yarn-level/research.md"
+ ],
+ "network": true
+}

@@ -1,0 +1,17 @@
+{
+ "part": "y-t040",
+ "files": [
+  "yarn/pattern/adapter.mjs",
+  "yarn/pattern/adapter.test.mjs"
+ ],
+ "kind": "yarn",
+ "needs": "crochetparade",
+ "rounds": 4,
+ "max_tokens": 12000,
+ "brief": [
+  "specs/yarn-level/spec.md",
+  "specs/yarn-level/plan.md",
+  "specs/yarn-level/tasks.md",
+  "specs/yarn-level/research.md"
+ ]
+}

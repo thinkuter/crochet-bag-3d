@@ -1,0 +1,17 @@
+{
+ "part": "y-t010",
+ "files": [
+  "yarn/checks/checks.mjs",
+  "yarn/checks/checks.test.mjs"
+ ],
+ "kind": "yarn",
+ "needs": "bvh",
+ "rounds": 4,
+ "max_tokens": 12000,
+ "brief": [
+  "specs/yarn-level/spec.md",
+  "specs/yarn-level/plan.md",
+  "specs/yarn-level/tasks.md",
+  "specs/yarn-level/research.md"
+ ]
+}

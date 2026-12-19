@@ -1,0 +1,19 @@
+{
+ "part": "y-t024",
+ "files": [
+  "yarn/cord/arfil.json",
+  "yarn/sim/c11.mjs",
+  "yarn/pages/cord-sim.html",
+  "yarn/sim/c11.test.mjs"
+ ],
+ "kind": "yarn",
+ "needs": "knots",
+ "rounds": 4,
+ "max_tokens": 12000,
+ "brief": [
+  "specs/yarn-level/spec.md",
+  "specs/yarn-level/plan.md",
+  "specs/yarn-level/tasks.md",
+  "specs/yarn-level/research.md"
+ ]
+}

@@ -61,6 +61,27 @@ jobs:
           git fetch -q --depth 1 origin be11c8b0a37f2fdeaca39bd2c1cd2b0cc7fc281d && git checkout -q FETCH_HEAD
           echo "VENDOR=$RUNNER_TEMP/CrochetPARADE" >> "$GITHUB_ENV"
           echo "SOLVE_TIMEOUT_MS=600000" >> "$GITHUB_ENV"
+      - name: three-mesh-bvh (MIT, job only)
+        if: matrix.needs == 'bvh'
+        run: npm i --no-save --no-audit --no-fund --loglevel=error three-mesh-bvh@0.9.1
+      - name: pyknotid (MIT, job only)
+        if: matrix.needs == 'pyknotid'
+        run: |
+          pip install -q "numpy<2" pyknotid || pip install -q pyknotid
+          python3 -c "import pyknotid, numpy; print('pyknotid', pyknotid.__file__, 'numpy', numpy.__version__)"
+      - name: Knots Made Easy engine (MIT, pinned, job only)
+        if: matrix.needs == 'knots'
+        run: |
+          git init -q "$RUNNER_TEMP/knots" && cd "$RUNNER_TEMP/knots"
+          git remote add origin https://github.com/behnamazimi/knots.git
+          git fetch -q --depth 1 origin 76595768a4dc2e4aee1f9befe5edad255891dc05 && git checkout -q FETCH_HEAD
+          cd "$GITHUB_WORKSPACE"
+          npm i --no-save --no-audit --no-fund --loglevel=error esbuild@0.25
+          mkdir -p vendor/knots
+          printf 'export * from "%s/src/engine/sim/rope.ts";\nexport { knots } from "%s/src/engine/knots/index.ts";\n' "$RUNNER_TEMP/knots" "$RUNNER_TEMP/knots" > "$RUNNER_TEMP/knots-entry.ts"
+          npx esbuild "$RUNNER_TEMP/knots-entry.ts" --bundle --format=esm --platform=neutral --outfile=vendor/knots/engine.mjs
+          cp "$RUNNER_TEMP/knots/LICENSE" vendor/knots/LICENSE
+          node -e "import('./vendor/knots/engine.mjs').then(m=>console.log(Object.keys(m).join(',')))"
       - name: Free agents (3 per job)
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}

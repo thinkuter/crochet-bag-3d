@@ -16,10 +16,10 @@ const deadline = Date.now() + (Number(process.env.AGENT_MINUTES || 20) * 60000);
 const res = { part, model: modelName, pass: false, rounds: 0, http429: 0, httpErr: 0, seconds: 0, error: null, files: task.files };
 const t0 = Date.now();
 const log = (s) => { process.stdout.write(`[${part}/${modelName}] ${s}\n`); };
-const brief = ['spec/constitution.md', 'spec/spec.md', 'spec/contract.md', 'spec/decisions.md']
+const brief = (task.brief || ['spec/constitution.md', 'spec/spec.md', 'spec/contract.md', 'spec/decisions.md'])
   .filter(existsSync).map(f => `<<< ${f} >>>\n` + readFileSync(f, 'utf8')).join('\n\n');
 const partPrompt = readFileSync(`parts/${part}/prompt.md`, 'utf8');
-const format = `\n\n# OUTPUT FORMAT\nReturn ONLY these files, each as a line "FILE: <path>" followed by one fenced code block holding the complete file:\n${task.files.map(f => '- ' + f).join('\n')}\nNo other text. Do not use external CDNs or network fetches (except lighting.js hdrUrl). Code must be complete, no placeholders.`;
+const format = `\n\n# OUTPUT FORMAT\nReturn ONLY these files, each as a line "FILE: <path>" followed by one fenced code block holding the complete file:\n${task.files.map(f => '- ' + f).join('\n')}\nNo other text. Do not use external CDNs or network fetches (except lighting.js hdrUrl${task.network ? ' and the downloads this part names' : ''}). Code must be complete, no placeholders.`;
 const messages = [
   { role: 'system', content: 'You are a senior graphics engineer. You write complete, working code that passes automated checks. Follow the contract exactly.' },
   { role: 'user', content: brief + `\n\n# YOUR PART: ${part}\n` + partPrompt + format },
