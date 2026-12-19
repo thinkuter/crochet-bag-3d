@@ -1,0 +1,12 @@
+[
+ {
+  "part": "shell",
+  "models": "nim-glm,nemotron-ultra,kilo-nemotron-super",
+  "needs": "chrome"
+ },
+ {
+  "part": "blender-bake",
+  "models": "nim-glm,nemotron-ultra,kilo-nemotron-super",
+  "needs": "blender"
+ }
+]

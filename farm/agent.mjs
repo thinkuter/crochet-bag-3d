@@ -48,7 +48,7 @@ async function callModel() {
   const key = m.keyEnv ? process.env[m.keyEnv] : null;
   if (m.keyEnv && !key) throw new Error('missing secret ' + m.keyEnv);
   const url = m.url.replace('${CLOUDFLARE_ACCOUNT_ID}', process.env.CLOUDFLARE_ACCOUNT_ID || '');
-  const body = { model: m.model, max_tokens: task.max_tokens || 8000, temperature: 0.2, stream: false, messages };
+  const body = { model: m.model, max_tokens: task.max_tokens || 8000, temperature: 0.2, stream: false, messages, ...(m.extra || {}) };
   for (let tries = 1; ; tries++) {
     if (Date.now() > deadline) throw new Error('deadline');
     let r, txt;
@@ -57,7 +57,9 @@ async function callModel() {
         body: JSON.stringify(body), signal: AbortSignal.timeout(Math.max(30000, Math.min(480000, deadline - Date.now()))) });
       txt = await r.text();
     } catch (e) { res.httpErr++; if (tries >= 3) throw new Error('fetch ' + e.message); await new Promise(s => setTimeout(s, 10000)); continue; }
-    if (r.ok) { const j = JSON.parse(txt); return j.choices?.[0]?.message?.content || ''; }
+    if (r.ok) { const j = JSON.parse(txt); const ch = j.choices?.[0] || {}; const c = ch.message?.content || '';
+      if (!c.trim()) { res.empty = (res.empty || 0) + 1; res.lastFinish = ch.finish_reason; const rc = ch.message?.reasoning_content || ch.message?.reasoning || ''; if (rc.includes('```')) return rc; }
+      return c; }
     if (r.status === 429) res.http429++; else res.httpErr++;
     if (tries >= 4 || ![408, 429, 500, 502, 503, 504].includes(r.status)) throw new Error('HTTP ' + r.status + ': ' + txt.slice(0, 200));
     await new Promise(s => setTimeout(s, 20000 * tries));
