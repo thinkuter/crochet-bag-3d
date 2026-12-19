@@ -38,6 +38,7 @@ Rule from here: no hand-written physics solver and no custom realism shader. Use
 | Need | Tool | Licence | Decision |
 |---|---|---|---|
 | Live cloth drape + cord rods in the browser | Jolt Physics (jrouwe/JoltPhysics) via JoltPhysics.js (WASM); README lists Horizon Forbidden West and Death Stranding 2; soft bodies with edge + dihedral bend constraints, long-range tethers, Cosserat rod constraints, rigid-body collision; three.js has a JoltPhysics addon | MIT / MIT | SWAP IN: T060 cloth = Jolt soft body (proven in shipped games). Not for knots (unproven). |
+| Never-overlap guarantee and check (C-2, C-12) | IPC Toolkit (ipc-sim/ipc-toolkit, Python `pip install ipctk`): broad- and narrow-phase continuous collision detection, the method behind intersection-free contact research (IPC) | MIT | SWAP IN: CI check between frames for drags and baked products; three-mesh-bvh stays for the live per-frame check. |
 | Offline yarn relaxation for baked products | DisMech dismech-rods: discrete elastic rods, implicit contact, knot tying | GPL-3.0 | SWAP IN for T034 on Actions. No own solver. |
 | Real-time cord look | three.js MeshPhysicalMaterial anisotropy + sheen | MIT | SWAP IN for T022. No custom cord shader. |
 | Photoreal stills and ad frames | three-gpu-pathtracer (gkjohnson) | MIT | SWAP IN for stills. |
