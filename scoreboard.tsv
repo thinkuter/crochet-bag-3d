@@ -1,0 +1,3 @@
+utc	run	wave	part	model	pass	rounds	http429	httpErr	seconds	chosen	error
+2026-12-19T16:48	50513110553	w4	shell	kilo-nemotron	false	1	0	1	0	false	HTTP 400: {"error":{"message":"Provider returned error","code":400,"metadata":{"raw":"{\"status\":400,\"title\":\"Bad Re
+2026-12-19T16:48	50513110553	w4	shell	nemotron-ultra	false	1	0	1	0	false	HTTP 400: {"status":400,"title":"Bad Request","detail":"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED fun
