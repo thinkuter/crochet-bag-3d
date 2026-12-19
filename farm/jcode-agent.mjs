@@ -4,7 +4,7 @@
 // The route comes from farm/models.json. The key comes from an Actions secret (env), goes to jcode on stdin
 // (jcode provider add --api-key-stdin) and is never printed; every saved log is masked.
 // Never uses `jcode login` (no Claude/Anthropic login, no paid provider).
-import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, symlinkSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, symlinkSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join, resolve, dirname } from 'node:path';
 const [, , part, modelName, outRootArg] = process.argv;
@@ -55,9 +55,15 @@ try {
     res.rounds = i;
     const left = deadline - Date.now();
     const j = spawnSync(JCODE, ['--no-update', '--provider-profile', modelName, '--model', m.model, '-C', work, 'run', msg],
-      { cwd: work, env: safeEnv, encoding: 'utf8', timeout: Math.max(60000, Math.min(left - 90000, 15 * 60000)), maxBuffer: 1 << 26, killSignal: 'SIGKILL' });
+      { cwd: work, env: safeEnv, encoding: 'utf8', timeout: Math.max(60000, Math.min(left - 90000, 7 * 60000)), maxBuffer: 1 << 26, killSignal: 'SIGKILL' });
     const jout = mask(`exit ${j.status} signal ${j.signal}\n${j.stdout || ''}\n--- stderr ---\n${j.stderr || ''}`);
     writeFileSync(join(outDir, `jcode-${i}.log`), jout.slice(-400000));
+    // jcode's own log (provider errors, retries) lives in its HOME; save a masked tail per round
+    try {
+      const ld = join(jhome, '.jcode', 'logs');
+      const txt = existsSync(ld) ? readdirSync(ld).filter(f => f.endsWith('.log')).sort().map(f => readFileSync(join(ld, f), 'utf8')).join('\n') : 'no jcode log dir';
+      writeFileSync(join(outDir, `jcode-internal-${i}.log`), mask(txt).slice(-60000));
+    } catch (e) { writeFileSync(join(outDir, `jcode-internal-${i}.log`), 'log copy failed: ' + e.message); }
     res.http429 += (jout.match(/\b429\b/g) || []).length ? 1 : 0;
     if (j.status !== 0) { res.httpErr++; res.lastJcodeExit = j.status ?? j.signal; }
     log(`round ${i} jcode exit ${j.status ?? j.signal}`);
