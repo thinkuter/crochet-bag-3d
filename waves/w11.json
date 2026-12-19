@@ -1,0 +1,42 @@
+[
+ {
+  "part": "y-t070",
+  "models": "kilo-nemotron-super,nim-minimax,nim-kimi",
+  "needs": "ipctk"
+ },
+ {
+  "part": "y-t071",
+  "models": "kilo-nemotron-super,nim-minimax,nim-kimi",
+  "needs": ""
+ },
+ {
+  "part": "y-t040",
+  "models": "kilo-nemotron-super,nim-minimax,nim-kimi",
+  "needs": "crochetparade"
+ },
+ {
+  "part": "y-t010",
+  "models": "kilo-nemotron-super,nim-minimax,nim-kimi",
+  "needs": "bvh"
+ },
+ {
+  "part": "y-t011",
+  "models": "kilo-nemotron-super,nim-minimax,nim-kimi",
+  "needs": "pyknotid"
+ },
+ {
+  "part": "y-t012",
+  "models": "kilo-nemotron-super,nim-minimax,nim-kimi",
+  "needs": ""
+ },
+ {
+  "part": "y-t021",
+  "models": "kilo-nemotron-super,nim-minimax,nim-kimi",
+  "needs": ""
+ },
+ {
+  "part": "y-t024",
+  "models": "kilo-nemotron-super,nim-minimax,nim-kimi",
+  "needs": "knots"
+ }
+]
