@@ -15,7 +15,8 @@ Reference: CMU "Representing Crochet with Stitch Meshes" (their link).
 - Customer: turns, zooms and handles the product, sees what they will get.
 
 ## User stories (priority order)
-P1 Cord. As anyone, I zoom onto one strand and it looks like the maker's Arfil cord: knitted tube, V chevrons, satin sheen.
+P1 Cord, simulated. As anyone, I zoom onto one strand and it looks like the maker's Arfil cord (knitted tube, V chevrons, satin sheen), and when I drag it or tie a knot it bends, squashes and slides like the real cord.
+User's goal in one line (2026-12-19 18:32Z): "Simulating the cord and making knots and patterns with it to make interactive products with it". Follow-ups on the CMU simulation image: "I need this by higher detailed texture" / "The cord need to be like that for yarn".
 P2 Stitch library. As a maker, I see each stitch (ch, sl st, sc, hdc, dc, V-stitch, puff/bobble) built from that cord, loops passing through the right loops, and can name it on sight.
 P3 Swatch + pattern. As a maker, I open a swatch of the maker's stitch, see its chart and written instructions, tap a stitch to change type or colour, and the yarn, chart and text all update.
 P4 Bag. As a customer, I see the bag whole and zoom smoothly from bag to single loop with no jump, gap or overlap.
