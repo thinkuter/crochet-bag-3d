@@ -21,6 +21,7 @@ P2 Stitch library. As a maker, I see each stitch (ch, sl st, sc, hdc, dc, V-stit
 P3 Swatch + pattern. As a maker, I open a swatch of the maker's stitch, see its chart and written instructions, tap a stitch to change type or colour, and the yarn, chart and text all update.
 P4 Bag. As a customer, I see the bag whole and zoom smoothly from bag to single loop with no jump, gap or overlap.
 P5 Cloth. As a customer, the bag hangs from its strap, sags, folds and swings like real fabric; later, clothes drape on a body.
+P6 Complexity slider (user 2026-12-19 ~19:40Z). As anyone, I drag one slider from one straight cord -> a simple knot -> a stitch pattern -> a product (first a knotted net shawl with long fringe, then the flap bag) and watch the cord become each one smoothly, never passing through itself or anything else. Two pickers choose which knot and which pattern. Look target: the CMU crochet-meshes "simulation" render: round smooth tube loops, soft sheen, soft contact shadows, nothing passing through anything.
 
 ## Functional requirements
 FR-1 One source of truth: a stitch graph (which stitch goes into which loop, in what order, colour). Chart, written instructions and 3D are all generated from it.
@@ -34,6 +35,9 @@ FR-8 Pattern editing: tap a stitch -> change type, colour, or insert/delete; sti
 FR-9 Pattern output: chart in standard crochet chart symbols (SVG) and written instructions in US terms; [NEEDS CLARIFICATION: also UK terms? Arabic?].
 FR-10 Cloth: the piece deforms as cloth (gravity, strap anchor, collision with itself and a floor/body); yarn follows the deformation.
 FR-11 Everything free: open-source parts only, credited; code written by free agents; runs in the browser with no paid service.
+FR-13 Slider: one continuous value t in [0, 3] with stops S0 straight cord (t=0), S1 knot (t=1), S2 stitch pattern (t=2), S3 product (t=3). Between stops the cord moves as a simulated process: the knot ties itself, the knot unties and the pattern is worked loop by loop, the swatch grows into the product. Every in-between state is a frame baked offline by the contact solver (T024 engine / DisMech), so the slider only scrubs checked frames; it never interpolates positions the solver didn't make, except linearly between two adjacent baked frames that C-13 has proven clean.
+FR-14 Pickers: knot = overhand, slip knot, figure-eight, square knot (Knots Made Easy steps); pattern = chain, sc swatch, V-stitch, bobble row, net mesh. Product picker: net shawl with long fringe (first), flap bag (second). Changing a picker rebakes nothing at run time: every combination is baked in CI.
+FR-15 Look: three.js MeshPhysicalMaterial (sheen + low roughness) on a round tube, PCF soft shadow map plus three.js GTAO/SAO post pass (prebuilt three.js examples, MIT) for soft contact shadows; no custom shader. At swatch framing the tube reads round and smooth (displacement peak <= 5% of diameter); the knitted-tube detail (C-10) shows only at macro zoom.
 FR-12 Pages follow the user's dark design rules (pure black, Apple system font, one bottom text panel, unique line icons, phone first).
 
 ## Success criteria (measurable)
@@ -43,6 +47,7 @@ SC-3 Automated checks in `tasks.md` (C-1 to C-9) all pass in CI for every stitch
 SC-4 iPhone 17 Safari: 20 x 20 stitch swatch at macro zoom >= 55 fps median; whole bag >= 50 fps; first view < 3 s on Wi-Fi; memory < 400 MB.
 SC-5 Editing a stitch updates 3D, chart and text in < 1 s on iPhone for a bag-size piece.
 SC-6 Run cost is $0.
+SC-8 Slider: dragging the slider end to end on iPhone holds >= 55 fps, every frame passes C-12 and C-13, and the look check C-14 passes at all four stops.
 SC-7 Touching it feels real: cord and fabric pass C-11, and the user, dragging the cord and the swatch on their iPhone, says it moves like the real thing.
 
 ## Out of scope (this spec)
@@ -55,3 +60,4 @@ D-3 Instruction languages: US terms only, or US + UK, or also Arabic.
 D-4 First stitch set: the maker's stitch + ch, sl st, sc, hdc, dc, bobble (proposed) or a different list.
 D-6 Feel measurements of the real cord and a swatch (5 minutes, kitchen scale + ruler + phone): weigh 1 m of cord; hang 50 cm with a 100 g weight and measure the stretch; photo of 10 cm of cord held flat off a table edge; photos of a 20 x 20 cm swatch hung by one corner and laid over a cup.
 D-5 Whether to ask the Crochet Sim author for a licence (their engine is the closest match; without one we only learn from it).
+D-7 Look conflict (decided for now, headless rule): the user asked for both "higher detailed texture" (C-10, 18:31Z) and the CMU "round smooth tube" (19:4xZ). Decision until the user says otherwise: smooth round silhouette at swatch and product framing, knitted-tube detail fades in only at macro zoom.

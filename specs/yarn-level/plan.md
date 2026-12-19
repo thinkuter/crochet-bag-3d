@@ -79,3 +79,6 @@ yarn/pages/     swatch.html, editor.html, bag.html, perf.html
 - Contact solver speed in the browser: bake offline; live only for small edits.
 - Stitch identity (D-1) wrong: library is per stitch, so only one file changes.
 - Crochet Sim licence: without one, nothing of theirs is copied.
+
+## Slider (P6, added 2026-12-19 20:10Z)
+Bake, don't solve, at run time: every slider transition is solved offline in Actions by the same contact solver (T024 engine for knots, DisMech for patterns and products), checked frame by frame and between frames with ipctk (C-13), and shipped as compressed frames. The page only scrubs frames and lerps between two adjacent frames that CCD has proven clean, so C-12 holds at every slider value and the phone does no physics while scrubbing. Look (FR-15) uses only three.js built-ins: MeshPhysicalMaterial sheen, PCFSoftShadowMap, GTAO pass. Order: T070, T071, T072 now (no dependencies); T073-T076 after T024 and T034 pass.

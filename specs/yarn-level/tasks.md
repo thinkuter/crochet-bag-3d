@@ -70,5 +70,28 @@ C-12 Always clean (user 2026-12-19 19:15Z, "Make sure textures don't overlap wit
 - [ ] T061 Shell mapping: yarn rides deformed faces; fabric must pass C-11 f, g; C-2 and C-12 re-checked on 10 extreme drape poses and recorded drags: zero penetration in motion, no allowance.
 - [ ] T062 `pages/bag.html` + `pages/perf.html`; iPhone check (C-9). Body avatar is a later spec.
 
+C-13 Slider clean at every value (user ~19:40Z: "Smooth morph between stops; C-12 no-overlap at every slider value, not only at the stops"):
+  a. Baked frames per transition: >= 120 per stop-to-stop span; consecutive frames move no vertex more than 0.25 x cord diameter (so the scrub looks smooth and the linear in-between is checkable).
+  b. Every baked frame passes C-12 a-c (min distance >= 1.0 x rendered diameter between non-neighbouring segments, against floor and hardware too).
+  c. Between frames: ipctk CCD on the linear motion from each frame to the next finds no collision (this is what makes every slider value clean, not only the stops and frames).
+  d. Length kept: total cord length within +-3% of rest length at every frame; strand count changes only at stops the spec names (fringe cuts at S3).
+  e. Stops match their sources: S1 knot linking/crossing sequence = the Knots Made Easy steps for the picked knot (over/under order at each crossing, Knot Atlas idea); S2 passes C-3 and C-7 for the picked pattern; S3 passes C-1..C-4 and C-12 for the product.
+  f. Every picker combination (4 knots x 5 patterns x 2 products) passes a-e in CI; a failing combination is not offered in the picker.
+C-14 Look check, CMU "simulation" render (headless three.js render of a fixed 8 x 8 sc swatch framing, 1024 x 1024, plus the same at each slider stop):
+  a. Round tube: in the mesh, every cross-section's min/max radius ratio >= 0.9 away from contacts, >= 0.8 at contacts (squash allowed, no flat ribbons); in the render, the luminance profile across each strand (sampled at 30 points along 20 strands) fits a cosine-lobe shading curve with R^2 >= 0.85.
+  b. Sheen: each strand has a highlight band along it: peak/median luminance across the strand >= 1.3, highlight present on >= 80% of sampled points along the strand.
+  c. Soft contact shadows: within 0.5 x diameter of every contact (distance < 1.2 x diameter) the shaded strand is >= 15% darker than its own median; the darkening ramps over >= 0.2 x diameter (no hard step: max luminance step between neighbouring pixels in the ramp <= 12%).
+  d. Clean: C-12 a-c pass on the rendered pose; no NaN, no z-fighting (two renders 1 frame apart differ by < 1% of pixels).
+  e. Background and framing: black background, one strand colour per C-10 colours; the user gives the final yes side by side with the CMU image (the image itself is not stored in the repo).
+
+## Phase 7: complexity slider (P6) (checks first; user ~19:40Z)
+- [ ] T070 [P] `yarn/checks/slider-check.mjs` + CI python `yarn/checks/slider_ccd.py` (ipctk, MIT): C-13 a-d on a baked frame file (format: `{rest_length, diameter, frames:[[x,y,z,...] per strand]}`). Tests with hand-made bad cases: a frame jump > 0.25 D, two strands crossing between frames (frames clean, motion not), stretched cord.
+- [ ] T071 [P] `yarn/checks/look-check.mjs`: C-14 a-d from a mesh + a headless render (Playwright + three.js). Tests: a flat ribbon fails a, a matte tube fails b, a hard-edged shadow fails c, a good tube passes.
+- [ ] T072 [P] `yarn/slider/stops.json` + loader: stops S0..S3, picker lists (FR-14), credits per knot/pattern source. C-7 for pattern entries.
+- [ ] T073 Transition bake (Actions, offline): S0->S1 per knot from Knots Made Easy steps relaxed by the T024 engine; S1->S2 untie then work the pattern loop by loop; S2->S3 grow into the product (DisMech, T034). Output baked frames (Draco/meshopt compressed). Must pass C-13 a-f. Needs T024, T034.
+- [ ] T074 `pages/slider.html`: slider + knot/pattern/product pickers scrubbing baked frames, FR-15 look (MeshPhysicalMaterial sheen, soft shadow map, GTAO). Must pass C-9, C-13, C-14 and SC-8.
+- [ ] T075 Product: knotted net shawl with long fringe: net of knots at mesh nodes (picked knot), fringe cords >= 25 cm hanging from one edge; pattern text + bake. C-1..C-4, C-12, C-13 d-e.
+- [ ] T076 Product: flap bag stop reuses T050; C-13 d-e.
+
 ## What free agents can start first (no user input needed)
-T010, T011, T012, T020, T021, T040. They need nothing from D-1..D-5 and make every later task checkable.
+T010, T011, T012, T020, T021, T040; then T070, T071, T072 (checks and data for the slider). They need nothing from D-1..D-5 and make every later task checkable.
