@@ -1,0 +1,16 @@
+COLOR:beige|#CFBC9C
+25ch,turn
+24sc,turn
+(24sc,turn
+)*14
+( (1sc,1dc)*12,turn
+24sc,turn
+)*3
+( 1sc,(1dc,1sc)*11,1dc,turn
+24sc,turn
+)*3
+COLOR:black|#161616
+(24sc,turn
+)*2
+COLOR:beige|#CFBC9C
+24sc,turn

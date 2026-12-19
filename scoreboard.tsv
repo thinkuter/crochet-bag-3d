@@ -1,0 +1,40 @@
+utc	run	wave	part	model	pass	rounds	http429	httpErr	seconds	chosen	error
+2026-12-19T14:12	50495406906	w1	blender-bake	gemini-flash	false	2	3	1	321	false	HTTP 429: [{ "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing det
+2026-12-19T14:12	50495406906	w1	blender-bake	glm-flash	false	1	4	0	124	false	HTTP 429: {"error":{"code":"1305","message":"The service may be temporarily overloaded, please try again later"}}
+2026-12-19T14:12	50495406906	w1	blender-bake	nemotron-ultra	false	4	0	0	684	false	check not passed
+2026-12-19T14:12	50495406906	w1	blender-build	gemini-flash	true	2	0	0	203	true	
+2026-12-19T14:12	50495406906	w1	blender-build	nemotron-ultra	false	4	0	3	1150	false	deadline
+2026-12-19T14:12	50495406906	w1	blender-build	or-qwen-coder	false	1	0	0	0	false	missing secret OPENROUTER_API_KEY
+2026-12-19T14:12	50495406906	w1	body	cf-llama	false	4	0	0	65	false	check not passed
+2026-12-19T14:12	50495406906	w1	body	gemini-flash	false	4	5	1	565	false	HTTP 429: [{ "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing det
+2026-12-19T14:12	50495406906	w1	body	nemotron-ultra	false	4	0	0	415	false	check not passed
+2026-12-19T14:12	50495406906	w1	chain	gemini-flash	false	3	4	1	552	false	HTTP 429: [{ "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing det
+2026-12-19T14:12	50495406906	w1	chain	kilo-nemotron	false	4	0	0	181	false	check not passed
+2026-12-19T14:12	50495406906	w1	chain	nemotron-ultra	false	4	0	0	386	false	check not passed
+2026-12-19T14:12	50495406906	w1	clasp	glm-flash	false	1	4	0	122	false	HTTP 429: {"error":{"code":"1305","message":"The service may be temporarily overloaded, please try again later"}}
+2026-12-19T14:12	50495406906	w1	clasp	nemotron-ultra	false	4	0	0	361	false	check not passed
+2026-12-19T14:12	50495406906	w1	clasp	or-qwen-coder	false	1	0	0	0	false	missing secret OPENROUTER_API_KEY
+2026-12-19T14:12	50495406906	w1	flap	gemini-flash	false	4	0	0	416	false	check not passed
+2026-12-19T14:12	50495406906	w1	flap	nemotron-ultra	false	4	0	0	586	false	check not passed
+2026-12-19T14:12	50495406906	w1	flap	or-qwen-coder	false	1	0	0	0	false	missing secret OPENROUTER_API_KEY
+2026-12-19T14:12	50495406906	w1	lighting	gemini-flash	false	4	0	1	501	false	check not passed
+2026-12-19T14:12	50495406906	w1	lighting	nemotron-ultra	false	4	0	0	675	false	check not passed
+2026-12-19T14:12	50495406906	w1	lighting	or-qwen-coder	false	1	0	0	0	false	missing secret OPENROUTER_API_KEY
+2026-12-19T14:12	50495406906	w1	pattern	glm-flash	false	1	4	0	122	false	HTTP 429: {"error":{"code":"1305","message":"The service may be temporarily overloaded, please try again later"}}
+2026-12-19T14:12	50495406906	w1	pattern	nemotron-ultra	true	3	0	0	89	true	
+2026-12-19T14:12	50495406906	w1	pattern	ovh-llama	false	1	4	0	122	false	HTTP 429: { "message":"API rate limit exceeded", "request_id":"573dde335ff77211aa6cb5330f923467" }
+2026-12-19T14:12	50495406906	w1	shell	gemini-flash	false	3	2	2	438	false	HTTP 429: [{ "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing det
+2026-12-19T14:12	50495406906	w1	shell	glm-flash	false	1	4	0	122	false	HTTP 429: {"error":{"code":"1302","message":"Rate limit reached for requests"}}
+2026-12-19T14:12	50495406906	w1	shell	nemotron-ultra	false	4	0	0	284	false	check not passed
+2026-12-19T14:12	50495406906	w1	stripe	glm-flash	false	4	1	1	803	false	check not passed
+2026-12-19T14:12	50495406906	w1	stripe	kilo-nemotron	false	4	0	0	240	false	check not passed
+2026-12-19T14:12	50495406906	w1	stripe	nemotron-ultra	false	4	0	0	294	false	check not passed
+2026-12-19T14:12	50495406906	w1	tassel	glm-flash	false	1	4	0	123	false	HTTP 429: {"error":{"code":"1305","message":"The service may be temporarily overloaded, please try again later"}}
+2026-12-19T14:12	50495406906	w1	tassel	nemotron-ultra	false	4	0	0	324	false	check not passed
+2026-12-19T14:12	50495406906	w1	tassel	ovh-llama	false	2	4	0	134	false	HTTP 429: { "message":"API rate limit exceeded", "request_id":"c11e0f56d8839c409b010d0b08c21902" }
+2026-12-19T14:12	50495406906	w1	tests	cf-llama	false	4	0	0	432	false	check not passed
+2026-12-19T14:12	50495406906	w1	tests	glm-flash	false	4	0	3	664	false	check not passed
+2026-12-19T14:12	50495406906	w1	tests	nemotron-ultra	false	4	0	0	583	false	check not passed
+2026-12-19T14:12	50495406906	w1	yarn	gemini-flash	false	2	4	1	384	false	HTTP 429: [{ "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing det
+2026-12-19T14:12	50495406906	w1	yarn	glm-flash	false	1	4	0	122	false	HTTP 429: {"error":{"code":"1302","message":"Rate limit reached for requests"}}
+2026-12-19T14:12	50495406906	w1	yarn	nemotron-ultra	false	4	0	0	317	false	check not passed
