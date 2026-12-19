@@ -7,3 +7,8 @@ Page shell. index.html: viewport meta for iPhone, importmap (see contract), a fu
   then `buildBody(THREE, { yarn })`, `buildFlap(THREE, { yarn })`, `buildStripe(THREE, { yarn })`, `buildTassel(THREE, { yarn, gold })`, `buildClasp(THREE, { gold })`, `buildChain(THREE, { gold })`. `createYarnMaterial(THREE, { color = 'beige', repeat = [8, 8], kind = 'sc' } = {})` takes THREE first.
 - `http 404: favicon.ico`: put `<link rel="icon" href="data:,">` in the <head> of index.html.
 - window.__ready was never set, so the checker waited 120 s. Set `window.__ready = true` inside the render loop after the first `renderer.render(...)`, and wrap the bag build in try/catch that logs with console.error so one broken part cannot block the page.
+
+## Lessons from wave 3 (screenshots of a passing attempt, still wrong)
+- Hero beat shows the BACK of the bag: flap, stripe, clasp and tassel are hidden. The bag front faces +z. Hero orbit must stay in front: camera.position = (0.6*sin(a), 0.12, 0.6*cos(a)) with a between -0.6 and +0.6 rad, lookAt (0, 0.05, 0). Whole bag + chain must fit the 390x844 view (set camera.fov 35 and distance so bbox fits).
+- Bobbles beat: the view was too close (only one row visible). Use distance 0.30 m so all 6 rows show; animate rows growing in, ending fully grown before the screenshot.
+- Headline is touching the top-left edge: give #headline padding 24px (and env(safe-area-inset-top)), font-weight 600, font-size 28px.

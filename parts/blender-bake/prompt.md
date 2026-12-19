@@ -3,3 +3,11 @@ Blender 4.5 Python script, headless: `blender -b --factory-startup -P blender/ba
 ## Lessons from wave 1 (another model failed; avoid it)
 - `AttributeError: 'ShaderNodeTexWave' object has no attribute 'scale'`: in Blender 4.5 node settings like Scale, Distortion, Detail are INPUT SOCKETS, not attributes. Use `node.inputs['Scale'].default_value = 40`, never `node.scale = 40`. Same for Noise/Voronoi (`inputs['Scale']`, `inputs['Detail']`, `inputs['Randomness']`). Enum settings stay attributes (`wave.wave_type = 'BANDS'`, `voronoi.feature = 'F1'`, `voronoi.distance = 'EUCLIDEAN'`).
 - Keep it fast: subdivision level 6 max, samples 16, and bake one swatch at a time.
+
+## Lessons from wave 2 (exact errors from earlier attempts on Blender in the job)
+- `TypeError: enum "DISPLACEMENT" not found in ('ALL','EEVEE','CYCLES')`: do not set material.cycles.displacement_method or similar; use bump only (ShaderNodeBump), no true displacement.
+- `AttributeError: 'SubsurfModifier' object has no attribute 'use_adaptive'`: do not touch adaptive subdivision.
+- `KeyError: key "Fac" not found` / `key "Normal" not found` / `key "Displacement" not found`: socket names differ by node and version. Index sockets by position when unsure, e.g. `wave.outputs[0]`, `bump.inputs['Height']`, `bump.outputs['Normal']`; check with `if 'Height' in node.inputs`.
+- `RuntimeError: Same input/output direction of sockets`: links.new(OUTPUT_socket, INPUT_socket), always output first.
+- `IndentationError`: output plain Python with 4-space indents, no tabs.
+- Keep it simple: one plane per swatch, Noise + Wave textures -> Bump -> Principled BSDF, bake type 'NORMAL', 'AO', 'ROUGHNESS' into Image Texture nodes set active. Samples 16, 1024x1024. Must finish in under 10 minutes.
