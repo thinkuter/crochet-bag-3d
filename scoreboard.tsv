@@ -1,0 +1,7 @@
+utc	run	wave	part	model	pass	rounds	http429	httpErr	seconds	chosen	error
+2026-12-19T18:16	50520343032	w6	blender-bake	kilo-nemotron-super	true	4	0	0	507	true	
+2026-12-19T18:16	50520343032	w6	blender-bake	nemotron-ultra	false	1	0	1	0	false	HTTP 400: {"status":400,"title":"Bad Request","detail":"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED fun
+2026-12-19T18:16	50520343032	w6	blender-bake	nim-glm	false	2	0	3	1140	false	fetch The operation was aborted due to timeout
+2026-12-19T18:16	50520343032	w6	shell	kilo-nemotron-super	true	2	0	0	268	true	
+2026-12-19T18:16	50520343032	w6	shell	nemotron-ultra	false	1	0	1	0	false	HTTP 400: {"status":400,"title":"Bad Request","detail":"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED fun
+2026-12-19T18:16	50520343032	w6	shell	nim-glm	false	3	0	2	1150	false	deadline

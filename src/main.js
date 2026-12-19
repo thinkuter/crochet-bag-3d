@@ -8,242 +8,257 @@ import { buildChain } from './parts/chain.js';
 import { buildTassel } from './parts/tassel.js';
 import { setupLighting } from './parts/lighting.js';
 
+const HEADLINES = ['Glossy cord.', 'Bobbles.', 'Gold clasp.', 'Crossbody.'];
+const PANEL_TEXT = '22 x 16 x 7 cm · beige · black stripe';
+const BEAT_NAMES = ['fibre', 'bobbles', 'clasp', 'hero'];
+const DOT_COLOURS = ['#CFBC9C', '#D4A64A', '#CFBC9C', '#D4A64A'];
+
 const canvas = document.getElementById('canvas');
-const headline = document.getElementById('headline');
-const beatDots = document.querySelectorAll('.beat-dot');
-
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.0;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x000000);
-
-const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.001, 10);
-camera.position.set(0, 0.1, 0.6);
+const headlineEl = document.getElementById('headline');
+const panelTextEl = document.getElementById('panel-text');
+const beatsEl = document.getElementById('beats');
 
 const gold = new THREE.MeshPhysicalMaterial({
   color: 0xD4A64A,
   metalness: 1,
   roughness: 0.28,
   clearcoat: 0.3,
-  clearcoatRoughness: 0.2
 });
 
-const yarnCache = new Map();
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+
+const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.001, 10);
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+const cache = new Map();
 const yarn = (color = 'beige', kind = 'sc') => {
-  const key = color + ':' + kind;
-  if (!yarnCache.has(key)) {
-    yarnCache.set(key, createYarnMaterial(THREE, { color, kind }));
+  const k = String(color) + ':' + String(kind);
+  let m = cache.get(k);
+  if (!m) {
+    m = createYarnMaterial(THREE, { color, kind });
+    cache.set(k, m);
   }
-  return yarnCache.get(key);
+  return m;
 };
 
-const bag = new THREE.Group();
-bag.name = 'bag';
-
-let flapGroup, bobblesMesh, stripeGroup, claspGroup, chainGroup, tasselGroup;
-
+let bag = null;
 try {
-  const bodyGroup = buildBody(THREE, { yarn });
-  bodyGroup.name = 'body';
-  bag.add(bodyGroup);
-
-  flapGroup = buildFlap(THREE, { yarn });
-  bag.add(flapGroup);
-  bobblesMesh = flapGroup.getObjectByName('bobbles');
-
-  stripeGroup = buildStripe(THREE, { yarn });
-  bag.add(stripeGroup);
-
-  claspGroup = buildClasp(THREE, { gold });
-  bag.add(claspGroup);
-
-  chainGroup = buildChain(THREE, { gold });
-  bag.add(chainGroup);
-
-  tasselGroup = buildTassel(THREE, { yarn, gold });
-  bag.add(tasselGroup);
-
+  bag = new THREE.Group();
+  bag.name = 'bag';
+  bag.add(buildBody(THREE, { yarn }));
+  bag.add(buildFlap(THREE, { yarn }));
+  bag.add(buildStripe(THREE, { yarn }));
+  bag.add(buildClasp(THREE, { gold }));
+  bag.add(buildChain(THREE, { gold }));
+  bag.add(buildTassel(THREE, { yarn, gold }));
   scene.add(bag);
-} catch (e) {
-  console.error('Failed to build bag:', e);
+} catch (err) {
+  console.error('crochet-bag-3d: bag build failed', err);
 }
 
-let lightingDispose = () => {};
-const hdrUrl = new URLSearchParams(window.location.search).get('hdr');
-setupLighting(THREE, renderer, scene, { hdrUrl: hdrUrl || null }).then(({ dispose }) => {
-  lightingDispose = dispose;
-}).catch(err => {
-  console.error('Lighting setup failed:', err);
-});
+const fibrePos = new THREE.Vector3(0, -0.008, 0.08);
+const fibreTarget = new THREE.Vector3(0, -0.008, 0.045);
+const bobblesPos = new THREE.Vector3(0, 0.04, 0.34);
+const bobblesTarget = new THREE.Vector3(0, 0.03, 0.04);
+const claspPos = new THREE.Vector3(0, -0.012, 0.125);
+const claspTarget = new THREE.Vector3(0, -0.012, 0.045);
+const heroTarget = new THREE.Vector3(0, 0.05, 0);
 
-const beats = [
-  { id: 'fibre', headline: 'Glossy cord.', camera: { position: new THREE.Vector3(0, -0.008, 0.065), target: new THREE.Vector3(0, -0.008, 0.035) } },
-  { id: 'bobbles', headline: 'Bobbles.', camera: { position: new THREE.Vector3(0, 0.02, 0.2), target: new THREE.Vector3(0, 0.02, 0.035) } },
-  { id: 'clasp', headline: 'Gold clasp.', camera: { position: new THREE.Vector3(0, -0.012, 0.12), target: new THREE.Vector3(0, -0.012, 0.045) } },
-  { id: 'hero', headline: 'Crossbody.', camera: { position: new THREE.Vector3(0.4, 0.15, 0.4), target: new THREE.Vector3(0, 0.02, 0) } }
+const BEATS = [
+  { pos: fibrePos, target: fibreTarget },
+  { pos: bobblesPos, target: bobblesTarget },
+  { pos: claspPos, target: claspTarget },
+  { pos: null, target: heroTarget },
 ];
 
-let currentBeat = 0;
-let animating = false;
-let firstFrame = true;
-let frameTimes = [];
+const curPos = new THREE.Vector3(0, 0.04, 0.34);
+const curLook = new THREE.Vector3(0, 0.03, 0.04);
+camera.position.copy(curPos);
+camera.lookAt(curLook);
+
+let tweenActive = false;
+let tweenResolve = null;
+const tweenFromPos = new THREE.Vector3();
+const tweenToPos = new THREE.Vector3();
+const tweenFromLook = new THREE.Vector3();
+const tweenToLook = new THREE.Vector3();
+let tweenStart = 0;
+let tweenDur = 0;
+
+let heroOrbiting = false;
+let heroAngle = 0;
+let heroDir = 1;
+
+let beatIndex = 0;
+let lastAdvance = 0;
+
+function setBeat(i) {
+  beatIndex = i;
+  headlineEl.textContent = HEADLINES[i];
+  for (const child of beatsEl.children) {
+    child.classList.remove('active');
+  }
+  const active = beatsEl.children[i];
+  if (active) {
+    active.classList.add('active');
+    const circle = active.querySelector('circle');
+    if (circle) circle.setAttribute('fill', DOT_COLOURS[i]);
+  }
+}
+
+function startTween(toPos, toLook, dur) {
+  tweenFromPos.copy(curPos);
+  tweenToPos.copy(toPos);
+  tweenFromLook.copy(curLook);
+  tweenToLook.copy(toLook);
+  tweenStart = performance.now();
+  tweenDur = dur;
+  tweenActive = true;
+  return new Promise((resolve) => {
+    tweenResolve = resolve;
+  });
+}
+
+async function go(i) {
+  i = Math.max(0, Math.min(3, Number(i)));
+  heroOrbiting = i === 3;
+  if (i === 3) {
+    heroAngle = 0;
+    heroDir = 1;
+    tweenActive = false;
+    const resolve = tweenResolve;
+    tweenResolve = null;
+    if (resolve) resolve();
+    setBeat(i);
+    return;
+  }
+  setBeat(i);
+  tweenActive = false;
+  const resolve = tweenResolve;
+  tweenResolve = null;
+  if (resolve) resolve();
+  await startTween(BEATS[i].pos, BEATS[i].target, 700);
+}
+
+function advanceBeat() {
+  const now = performance.now();
+  if (now - lastAdvance < 800) return;
+  lastAdvance = now;
+  go((beatIndex + 1) % 4);
+}
+
+canvas.addEventListener('pointerdown', advanceBeat);
+window.addEventListener('wheel', advanceBeat, { passive: false });
+
+for (let i = 0; i < 4; i++) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', '16');
+  svg.setAttribute('height', '16');
+  svg.setAttribute('viewBox', '0 0 16 16');
+  const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  circle.setAttribute('cx', '8');
+  circle.setAttribute('cy', '8');
+  circle.setAttribute('r', '6');
+  circle.setAttribute('fill', 'none');
+  circle.setAttribute('stroke', DOT_COLOURS[i]);
+  circle.setAttribute('stroke-width', '1');
+  svg.appendChild(circle);
+  beatsEl.appendChild(svg);
+}
+
+panelTextEl.textContent = PANEL_TEXT;
+
+const params = new URLSearchParams(window.location.search);
+const hdrUrl = params.get('hdr') || null;
+setupLighting(THREE, renderer, scene, { hdrUrl }).catch((err) => {
+  console.error('crochet-bag-3d: lighting failed', err);
+});
+
+const frameTimes = [];
 let lastTime = performance.now();
-let lowFpsStart = 0;
-let pixelRatioDropped = false;
+let lastLodCheck = 0;
+let lodDropped = false;
+let ready = false;
 
-function updateBeatUI(index) {
-  headline.textContent = beats[index].headline;
-  beatDots.forEach((dot, i) => {
-    dot.classList.toggle('active', i === index);
-  });
-}
-
-function easeInOutCubic(t) {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-}
-
-function tweenCamera(toPos, toTarget, duration = 700) {
-  return new Promise(resolve => {
-    const fromPos = camera.position.clone();
-    const fromTarget = new THREE.Vector3();
-    camera.getWorldDirection(fromTarget);
-    fromTarget.multiplyScalar(0.1).add(camera.position);
-    const start = performance.now();
-    function step(now) {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = easeInOutCubic(t);
-      camera.position.lerpVectors(fromPos, toPos, eased);
-      const target = new THREE.Vector3().lerpVectors(fromTarget, toTarget, eased);
-      camera.lookAt(target);
-      if (t < 1) {
-        requestAnimationFrame(step);
-      } else {
-        camera.position.copy(toPos);
-        camera.lookAt(toTarget);
-        resolve();
-      }
-    }
-    requestAnimationFrame(step);
-  });
-}
-
-async function goBeat(index) {
-  if (animating || index < 0 || index >= beats.length) return;
-  animating = true;
-  currentBeat = index;
-  updateBeatUI(index);
-  const beat = beats[index];
-  await tweenCamera(beat.camera.position, beat.camera.target);
-  animating = false;
-}
-
-window.__story = {
-  beats: beats.map(b => b.id),
-  go: goBeat
+window.__fps = function () {
+  return frameTimes.length / 2;
 };
 
-window.__fps = () => {
-  if (frameTimes.length === 0) return 0;
-  const sum = frameTimes.reduce((a, b) => a + b, 0);
-  return Math.round(1000 / (sum / frameTimes.length));
-};
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = now - lastTime;
+  lastTime = now;
 
-let rafId = 0;
-function animate(time) {
-  rafId = requestAnimationFrame(animate);
-  const dt = time - lastTime;
-  lastTime = time;
-  frameTimes.push(dt);
-  if (frameTimes.length > 120) frameTimes.shift();
-
-  if (firstFrame) {
-    firstFrame = false;
-    window.__ready = true;
+  frameTimes.push(now);
+  const cutoff = now - 2000;
+  while (frameTimes.length && frameTimes[0] < cutoff) {
+    frameTimes.shift();
   }
 
-  const fps = window.__fps();
-  if (fps < 50 && !pixelRatioDropped) {
-    lowFpsStart = lowFpsStart || time;
-    if (time - lowFpsStart > 2000) {
-      renderer.setPixelRatio(1);
-      pixelRatioDropped = true;
+  if (tweenActive) {
+    let t = (now - tweenStart) / tweenDur;
+    if (t > 1) t = 1;
+    const e = 1 - Math.pow(1 - t, 3);
+    curPos.lerpVectors(tweenFromPos, tweenToPos, e);
+    curLook.lerpVectors(tweenFromLook, tweenToLook, e);
+    camera.position.copy(curPos);
+    camera.lookAt(curLook);
+    if (t === 1) {
+      tweenActive = false;
+      const resolve = tweenResolve;
+      tweenResolve = null;
+      if (resolve) resolve();
     }
-  } else if (fps >= 50) {
-    lowFpsStart = 0;
-  }
-
-  if (currentBeat === 1 && bobblesMesh) {
-    const t = (time * 0.001) % 4;
-    const row = Math.floor(t / 0.6);
-    const progress = (t % 0.6) / 0.6;
-    const count = bobblesMesh.count;
-    const rows = 6;
-    const perRow = Math.ceil(count / rows);
-    for (let i = 0; i < count; i++) {
-      const r = Math.floor(i / perRow);
-      const local = i % perRow;
-      let scale = 0;
-      if (r < row) scale = 1;
-      else if (r === row) scale = progress;
-      const matrix = new THREE.Matrix4();
-      bobblesMesh.getMatrixAt(i, matrix);
-      const pos = new THREE.Vector3();
-      const quat = new THREE.Quaternion();
-      const scl = new THREE.Vector3();
-      matrix.decompose(pos, quat, scl);
-      scl.setScalar(scale);
-      matrix.compose(pos, quat, scl);
-      bobblesMesh.setMatrixAt(i, matrix);
+  } else if (heroOrbiting) {
+    heroAngle += heroDir * 0.0004 * dt;
+    if (heroAngle > 0.6) {
+      heroAngle = 0.6;
+      heroDir = -1;
     }
-    bobblesMesh.instanceMatrix.needsUpdate = true;
-  }
-
-  if (currentBeat === 3) {
-    const t = time * 0.00015;
-    const radius = 0.6;
-    camera.position.x = Math.sin(t) * radius;
-    camera.position.z = Math.cos(t) * radius;
-    camera.position.y = 0.15 + Math.sin(t * 0.7) * 0.05;
-    camera.lookAt(0, 0.02, 0);
+    if (heroAngle < -0.6) {
+      heroAngle = -0.6;
+      heroDir = 1;
+    }
+    camera.position.set(0.6 * Math.sin(heroAngle), 0.12, 0.6 * Math.cos(heroAngle));
+    camera.lookAt(heroTarget);
+  } else {
+    camera.position.copy(curPos);
+    camera.lookAt(curLook);
   }
 
   renderer.render(scene, camera);
-}
 
-function onResize() {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  renderer.setSize(w, h);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-}
-window.addEventListener('resize', onResize);
+  if (!ready) {
+    ready = true;
+    window.__ready = true;
+  }
 
-let touchStartY = 0;
-function onTouchStart(e) { touchStartY = e.touches[0].clientY; }
-function onTouchEnd(e) {
-  const dy = e.changedTouches[0].clientY - touchStartY;
-  if (dy < -30 && currentBeat < beats.length - 1) goBeat(currentBeat + 1);
-  else if (dy > 30 && currentBeat > 0) goBeat(currentBeat - 1);
-}
-window.addEventListener('touchstart', onTouchStart, { passive: true });
-window.addEventListener('touchend', onTouchEnd, { passive: true });
-
-let wheelAccum = 0;
-function onWheel(e) {
-  wheelAccum += e.deltaY;
-  if (Math.abs(wheelAccum) > 50) {
-    if (wheelAccum > 0 && currentBeat < beats.length - 1) goBeat(currentBeat + 1);
-    else if (wheelAccum < 0 && currentBeat > 0) goBeat(currentBeat - 1);
-    wheelAccum = 0;
+  if (now - lastLodCheck > 1000) {
+    lastLodCheck = now;
+    if (!lodDropped && window.__fps() < 50) {
+      lodDropped = true;
+      renderer.setPixelRatio(1);
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
   }
 }
-window.addEventListener('wheel', onWheel, { passive: true });
 
-goBeat(0);
-animate(performance.now());
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+requestAnimationFrame(animate);
+
+go(0).catch(() => {});
+
+window.__story = {
+  beats: BEAT_NAMES,
+  go,
+};
